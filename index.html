@@ -5640,7 +5640,7 @@ pTal.addEventListener('mouseleave',hideTip);
 
 /* ================= VALDYMAS ================= */
 cv.addEventListener('mousemove',e=>{mouse.sx=e.clientX/VZ;mouse.sy=e.clientY/VZ;});
-cv.addEventListener('mousedown',e=>{if(!P||e.button!==0||Date.now()-lastTouch<700)return;canvasDown(e.clientX,e.clientY);});
+cv.addEventListener('mousedown',e=>{if(!P||e.button!==0||Date.now()-lastTouch<700)return;canvasDown(e.clientX/VZ,e.clientY/VZ);});
 function canvasDown(sx,sy){mouse.down=true;mouse.sx=sx;mouse.sy=sy;[mouse.wx,mouse.wy]=toWorld(mouse.sx,mouse.sy);if(P.dead)return;
   if(hover&&hover.item){P.target={kind:'item',g:hover.item};P.path=findPath(P.x,P.y,hover.item.x,hover.item.y);}
   else if(hover&&hover.mon){P.target={kind:'mon',m:hover.mon};P.repathT=0;}
