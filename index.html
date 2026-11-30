@@ -2428,14 +2428,14 @@ function drawHead3(c,blink,breath){ctx.fillStyle=SKIN_D;ctx.fillRect(-1.6,-45.5,
   ctx.strokeStyle='#9a5a4a';ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(5.2,-45.1);ctx.quadraticCurveTo(6.2,-44.7,7.1,-45.3);ctx.stroke();ell(5.8,-46.9,1.4,.7,'rgba(230,110,90,.25)');
   if(c==='knight'){ctx.fillStyle='rgba(60,35,20,.18)';ctx.beginPath();ctx.ellipse(3.8,-44.8,3.6,2,.2,0,6.283);ctx.fill();}
   if(c==='wizard'){const g2=ctx.createLinearGradient(0,-46,0,-36);g2.addColorStop(0,'#e8e4dc');g2.addColorStop(1,'#b8b4ac');ctx.fillStyle=g2;ctx.beginPath();ctx.moveTo(1.5,-46);ctx.quadraticCurveTo(8,-46,7.5,-43);ctx.quadraticCurveTo(6,-37,3.2,-35.5);ctx.quadraticCurveTo(1.5,-39,1.5,-46);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.12)';ctx.lineWidth=.6;line(4,-44,3.6,-38);line(5.8,-44,5,-38.5);}}
-function drawBackArm3(gl,arm,walking,ph,c,grip){const S0=[-2.4,-40.4];let E,Hn;
+function drawBackArm3(gl,arm,walking,ph,c,grip){const S0=[-5.8,-38.9];let E,Hn;
   if(grip){const dx=grip[0]-S0[0],dy=grip[1]-S0[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,bend=3.4;E=[S0[0]+dx*.55-nx*bend,S0[1]+dy*.55-ny*bend];Hn=grip;}
   else{const sw=walking?-Math.sin(ph)*.62:Math.sin(time*1.1)*.05;E=[S0[0]+Math.sin(sw)*8,S0[1]+Math.cos(sw)*8];const fa=sw+.35+(walking?Math.max(0,Math.sin(ph))*.4:0);Hn=[E[0]+Math.sin(fa)*7.4,E[1]+Math.cos(fa)*7.4];}
   const at=arm?TIERS[arm.tier]:null,gt=gl?TIERS[gl.tier]:null,cl=CLOTH[c]||CLOTH.knight;const sl=at?mgrad(at,S0[0]-3,S0[1],S0[0]+3,E[1]):cl[0];
   limb(S0,E,4.6,4,sl,null);limb(E,Hn,4,3.4,gt?mgrad(gt,E[0]-2,E[1],E[0]+2,Hn[1]):(at?sl:SKIN),null);circ(Hn[0],Hn[1],2.2,gt?gt.dk:SKIN_D);
   if(at){const ea=Math.atan2(Hn[1]-E[1],Hn[0]-E[0]);ctx.save();ctx.translate(E[0],E[1]);ctx.rotate(ea+1.5708);ctx.strokeStyle=at.trim||at.dk;ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(0,0,1.9,1,0,0,6.283);ctx.stroke();ctx.restore();}
   limb(S0,E,4.6,4,'rgba(10,5,15,.3)');limb(E,Hn,4,3.4,'rgba(10,5,15,.3)');}
-function drawFrontArm3(gl,arm,c){const sw0=armIdleSw(),S0=[3.6,-40.3],Hn0=c==='knight'?[8,-29]:c==='elf'?[10,-30]:[9,-28],Hn=[Hn0[0]+sw0*.22,Hn0[1]+sw0*.5],k=P.atkAnim>0?1-P.atkAnim/.25:0;
+function drawFrontArm3(gl,arm,c){const sw0=armIdleSw(),S0=[6.3,-38.8],Hn0=c==='knight'?[8,-29]:c==='elf'?[10,-30]:[9,-28],Hn=[Hn0[0]+sw0*.22,Hn0[1]+sw0*.5],k=P.atkAnim>0?1-P.atkAnim/.25:0;
   const E=[(S0[0]+Hn[0])/2-2.2,(S0[1]+Hn[1])/2+1.6];const at=arm?TIERS[arm.tier]:null,gt=gl?TIERS[gl.tier]:null,cl=CLOTH[c]||CLOTH.knight;
   const sl=at?mgrad(at,S0[0]-3,S0[1],S0[0]+3,E[1]):cl[0];limb(S0,E,4.8,4.1,sl,at?at.hi:'rgba(255,255,255,.12)');
   if(at&&arm.tier>=2){ctx.fillStyle=mgrad(at,E[0]-2.5,E[1]-2,E[0]+2.5,E[1]+2);circ(E[0],E[1],2.6,ctx.fillStyle);ctx.fillStyle=at.hi;circ(E[0]-.6,E[1]-.8,.8,at.hi);}
