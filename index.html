@@ -4526,6 +4526,8 @@ const rains=[];
 const knows=id=>P.skills.includes(id);
 const skU=(id,k)=>((P&&P.skUp&&P.skUp[id]&&P.skUp[id][k])|0);
 const skCost=sk=>Math.round(sk.mp*(1-S.T.skillCost)*(1-.08*skU(sk.id,'mp')));
+const earlyMpMul=()=>{const l=(P&&P.lvl)||1;return l>=6?1:.55+(Math.max(1,Math.min(5,l))-1)*.075;};
+const skCostReal=sk=>Math.max(1,Math.round(skCost(sk)*earlyMpMul()));
 const skCdMax=sk=>sk.cd*(1-S.T.skillCd)*(1-.06*skU(sk.id,'cd'));
 function skE(sk){const d=skU(sk.id,'dmg'),a=skU(sk.id,'area');if(!d&&!a)return sk;const o=Object.assign({},sk);
   if(o.mul)o.mul*=1+.1*d;if(o.v)o.v*=1+.1*d;if(o.dv)o.dv*=1+.1*d;if(o.hot)o.hot*=1+.1*d;
@@ -4552,7 +4554,7 @@ function castSkill(i,wx,wy,forced){if(!P||P.dead)return;if(wetBlock())return;con
   if(P.lvl<sk.lvl){floatText(P.x,P.y,tr(`Reikia ${sk.lvl} lygio`,`Requires level ${sk.lvl}`),'#ccc',13);return;}
   if((P.cds[sk.id]||0)>0)return;
   const combat=sk.type!=='heal'&&sk.type!=='buff'&&sk.type!=='bless';if(combat&&inTown(P.x,P.y)&&!(inArena(P.x,P.y)&&duelActive())&&!nearDummy()){log(tr('Kaimelyje kovoti negalima.','You cannot fight in the village.'),'#aaa');return;}
-  const cost=skCost(sk);if(P.mp<cost){floatText(P.x,P.y,tr('Trūksta manos','Not enough mana'),'#7ab0ff',13);return;}
+  const cost=skCostReal(sk);if(P.mp<cost){floatText(P.x,P.y,tr('Trūksta manos','Not enough mana'),'#7ab0ff',13);return;}
   const faceTo=(x,y)=>{P.face=((x-y)-(P.x-P.y))>=0?1:-1;};const _e0=effects.length,_p0=projectiles.length;
   switch(sk.type){
     case'aoeSelf':{const R=sk.r+S.T.aoe;effects.push({type:sk.fx||'spin',x:P.x,y:P.y,t:0,dur:sk.fx?.6:.45,r:R});monsters.concat(pvpList()).forEach(m=>{if(!m.dead&&dist(m.x,m.y,P.x,P.y)<R){hitMonster(m,rollDmg(sk.mul,true));if(sk.slow)m.slowT=sk.slow;}});break;}
@@ -4598,7 +4600,7 @@ function updateSkillBar(){const bar=$i('skillbar');if(!bar)return;{const q=$i('s
     if(el._deg!==deg){el._deg=deg;cd.style.background=on?`conic-gradient(rgba(0,0,0,.74) ${deg}deg, rgba(0,0,0,.18) ${deg}deg)`:'none';}
     if(n.textContent!==txt)n.textContent=txt;
     if(el._on&&!on){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');}el._on=on;el.classList.toggle('oncd',on);
-    const nm=!el.classList.contains('lock')&&P.mp<skCost(sk);if(el._nm!==nm){el._nm=nm;el.classList.toggle('nomana',nm);}});
+    const nm=!el.classList.contains('lock')&&P.mp<skCostReal(sk);if(el._nm!==nm){el._nm=nm;el.classList.toggle('nomana',nm);}});
   let b='';for(const k in P.buffs){const f=P.buffs[k],lb=LOOTBUFF[k],ct=Math.ceil(f.t),tm=ct>=60?Math.floor(ct/60)+':'+String(ct%60).padStart(2,'0'):ct+'s';b+=lb?`<span title="${tx(lb.n)}: ${tx(lb.d)}" style="border-color:${lb.col};color:${lb.col}">${f.ico} ${tx(lb.d).replace(/ .*/,'')} ${tm}</span>`:`<span title="">${f.ico} ${ct}s</span>`;}if(P.hotT>0)b+=`<span style="border-color:#5dff7a;color:#5dff7a">💚 ${Math.ceil(P.hotT)}s</span>`;if(P.slowT>0)b+=`<span title="${tr('Sulėtintas','Slowed')}" style="border-color:#8ad8ff;color:#8ad8ff">🐌 ${Math.ceil(P.slowT)}s</span>`;if(P.dotT>0)b+=`<span title="${tr('Degimas: eliksyrai gydo perpus','Burning: potions heal half')}" style="border-color:#ff6a3a;color:#ff6a3a">🔥 ${Math.ceil(P.dotT)}s</span>`;if($i('buffs').innerHTML!==b)$i('buffs').innerHTML=b;}
 const TRAIN_NPC={name:['Mokytojas Algirdas','Algirdas the Trainer'],role:['Įgūdžiai','Skills'],x:10.6,y:13.5,shop:'train'};
 NPCS.push(TRAIN_NPC);
