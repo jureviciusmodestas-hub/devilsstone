@@ -5759,7 +5759,7 @@ function showScreen(id){for(const s of['scrHome','scrQuick','scrServer','scrChar
 function renderHome(){const i=lastSlot(),d=i>=0?SLOTS_DATA[i]:null,b=$i('hCont'),n=SLOTS_DATA.filter(Boolean).length;
   if(d){b.classList.remove('hidden');b.innerHTML=`${tr('Tęsti su','Continue as')} ${d.name}<small>${tx(CLASSES[d.cls].name)} · ${tr('lygis','level')} ${d.lvl}</small>`;}else b.classList.add('hidden');
   $i('hSwitch').classList.toggle('hidden',n<2);$i('hSwitch').textContent=tr('Pasirinkti kitą veikėją','Choose another character');
-  $i('hNew').textContent=d?tr('Kurti naują veikėją','Create a new character'):tr('Pradėti nuotykį','Start the adventure');
+  $i('hNew').textContent=d?tr('Kurti naują veikėją','Create a new character'):tr('Pradėti nuotykį','Start the adventure');$i('hNew').classList.toggle('hmain',!d);
   $i('hSet').textContent=tr('Nustatymai','Settings');$i('hInfo').textContent=tr('Informacija','Information');$i('qBack').textContent='← '+tr('Atgal','Back');}
 let sz_warned=false;
 function sz_warnNoSave(){if(sz_warned)return;sz_warned=true;try{
