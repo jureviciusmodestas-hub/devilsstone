@@ -1901,9 +1901,11 @@ const WQ=[];
 function drawWaterPass(){if(!WQ.length)return;const n=WQ.length;
   ctx.fillStyle='hsl(44,30%,46%)';for(let k=0;k<n;k+=4){const i=I(WQ[k],WQ[k+1]);if(WDEP[i]!==1)continue;ctx.beginPath();ctx.ellipse(WQ[k+2],WQ[k+3]+TH/2,TW*.8,TH*.8,0,0,6.283);ctx.fill();}
   const cols=['','hsl(186,38%,37%)','hsl(195,46%,30%)','hsl(202,52%,25%)','hsl(208,56%,21%)','hsl(213,58%,18%)','hsl(218,60%,15%)'];
+  if(GFX_HI){ctx.save();ctx.shadowBlur=9;for(let d=2;d<=6;d++){ctx.shadowColor=cols[d];ctx.fillStyle=cols[d];ctx.beginPath();for(let k=0;k<n;k+=4){const i=I(WQ[k],WQ[k+1]);if(Math.min(6,WDEP[i]||6)!==d)continue;const cx=WQ[k+2],cy=WQ[k+3]+TH/2,r=.7;ctx.moveTo(cx+TW*r,cy);ctx.ellipse(cx,cy,TW*r,TH*r,0,0,6.283);}ctx.fill();}ctx.restore();}
   for(let d=1;d<=6;d++){ctx.fillStyle=cols[d];ctx.beginPath();for(let k=0;k<n;k+=4){const i=I(WQ[k],WQ[k+1]);if(Math.min(6,WDEP[i]||6)!==d)continue;const cx=WQ[k+2],cy=WQ[k+3]+TH/2,r=d===1?.74:.78;ctx.moveTo(cx+TW*r,cy);ctx.ellipse(cx,cy,TW*r,TH*r,0,0,6.283);}ctx.fill();}
   ctx.save();ctx.globalCompositeOperation='lighter';
   for(let k=0;k<n;k+=4){const x=WQ[k],y=WQ[k+1],sx=WQ[k+2],sy=WQ[k+3],i=I(x,y),d=WDEP[i],h=hash(x,y);
+    const glint=Math.max(0,Math.sin((x-y)*.35-time*.9));if(glint>.75){const ga=(glint-.75)*2*(d===1?.3:.22);ctx.fillStyle=`rgba(235,248,255,${ga})`;ctx.beginPath();ctx.ellipse(sx,sy+TH/2,TW*.7,TH*.7,0,0,6.283);ctx.fill();}
     if(d===1){if(h>.55){const ph=time*1.3+x*.9+y*.7,a=.07+.07*Math.sin(ph);ctx.strokeStyle=`rgba(220,245,255,${a})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(sx,sy+TH/2,TW*.62+Math.sin(ph)*1.5,TH*.62+Math.sin(ph)*.8,0,h*6,h*6+1.3);ctx.stroke();}}
     else{const s2=Math.sin(time*1.7+x*1.3+y*.7);if(s2>.35){ctx.strokeStyle=`rgba(170,215,255,${(s2-.35)*.38})`;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(sx-12+s2*5,sy+TH/2+1);ctx.quadraticCurveTo(sx-3+s2*5,sy+TH/2-3,sx+8+s2*5,sy+TH/2);ctx.stroke();}
       if(h>.88&&Math.sin(time*3+h*40)>.85)circ(sx+(h-.94)*220,sy+TH/2-2,1.5,'rgba(255,255,255,.85)');}}
@@ -5827,7 +5829,13 @@ function drawHomeHero(){const cv2=$i('hHero');if(!cv2||!cv2.offsetParent)return;
   let setT=null;try{const ts=['helm','armor','pants','gloves','boots'].map(k=>eq[k]&&eq[k].tier);if(ts.every(t=>t!=null&&t===ts[0]))setT=ts[0];}catch(e){}
   const sp=P,ss=S,sv=ctx,st=time;try{P={cls,eq,face:1,walk:0,walking:false,dead:false,flash:0,atkAnim:0,name:'',mounted:false,lvl:d&&!rag?d.lvl:1};S={set:rag?null:setT};ctx=c;time=HCAT.t;
     c.save();c.translate(gx,gy);c.scale(sc,sc);c.translate(1000,0);drawPlayer(-1000,0);c.restore();}catch(e){HH.err=String(e&&e.stack||e);}finally{P=sp;S=ss;ctx=sv;time=st;}
-  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=8;
+  c.setTransform(dpr,0,0,dpr,0,0);
+  if(GFX_HI){c.save();c.globalCompositeOperation='source-atop';const lg=c.createLinearGradient(gx-22*sc,gy-70*sc,gx+22*sc,gy);lg.addColorStop(0,'rgba(255,244,220,.22)');lg.addColorStop(.55,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(8,8,34,.3)');c.fillStyle=lg;c.fillRect(0,0,W,H);
+    const ao=(lx,ly,r,a)=>{const px=gx+lx*sc,py=gy+ly*sc,rg=c.createRadialGradient(px,py,0,px,py,r*sc);rg.addColorStop(0,`rgba(4,4,16,${a})`);rg.addColorStop(1,'rgba(4,4,16,0)');c.fillStyle=rg;c.fillRect(px-r*sc,py-r*sc,r*2*sc,r*2*sc);};
+    ao(1,-43,5,.32);ao(-6.5,-35,4.5,.22);ao(7,-35,4.5,.22);ao(0,-24.5,7,.2);ao(-1.5,-7,5,.16);ao(1.5,-7,5,.16);
+    const hl=(lx,ly,r,a)=>{const px=gx+lx*sc,py=gy+ly*sc,rg=c.createRadialGradient(px,py,0,px,py,r*sc);rg.addColorStop(0,`rgba(255,250,230,${a})`);rg.addColorStop(1,'rgba(255,250,230,0)');c.fillStyle=rg;c.fillRect(px-r*sc,py-r*sc,r*2*sc,r*2*sc);};
+    hl(5,-51,4,.22);hl(6,-28,3.2,.14);c.restore();}
+  c.textAlign='center';c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=8;
   c.font="800 26px Almendra,serif";c.fillStyle=rag?'#e8d8b8':'#ffd77a';c.fillText(name,gx,H-34);
   c.font="600 15px Alegreya,sans-serif";c.fillStyle='#d8c8a8';c.fillText(sub,gx,H-12);c.shadowBlur=0;}
 setTimeout(()=>{try{const hn=$i('hNew');hn.addEventListener('mouseenter',()=>HH.rag=true);hn.addEventListener('mouseleave',()=>HH.rag=false);
