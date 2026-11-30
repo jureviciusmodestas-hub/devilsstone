@@ -5150,7 +5150,7 @@ function openGuide(n){shopOpen=n;const pg=Math.min(n.pg||0,STORY.length-1),last=
   if(last&&!P.intro)h+=`<div class="rw">${tr('Numeta','Tosses you')}: ❤️ ×2 ${tr('gydymo eliksyrai','health potions')}</div>`;
   h+=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="sub2">${pg+1} / ${STORY.length}</span><button ${bigBtn} id="${last?'gEnd':'gNextPg'}">${last?(P.intro?tr('Jau einu, jau einu…','Going, going…'):tr('Ačiū… turbūt?','Thanks… I think?')):tr('Ir kas toliau?','And then what?')}</button></div></div>`;
   pShop.innerHTML=h;pShop.classList.remove('hidden');
-  const t=tx(STORY[pg]);n.say={txt:t.length>70?t.slice(0,t.indexOf(' ',60)>0?t.indexOf(' ',60):70)+'…':t,t:0};if(pg===0)playVO('vaidila_1',t,.6,.92);else npcHush();}
+  const t=tx(STORY[pg]);n.say={txt:t.length>70?t.slice(0,t.indexOf(' ',60)>0?t.indexOf(' ',60):70)+'…':t,t:0};npcHush();}
 function guideEnd(){if(!P.intro){P.intro=true;P.potHP+=2;sfx('quest');log(tr('Senis Vaidila numetė jums 2 gydymo eliksyrus. Eikite takeliu į šiaurę ir suraskite seniūną Kazimierą.','Old Vaidila tossed you 2 health potions. Follow the trail north and find Elder Kazimieras.'),'#f0d48a');refreshUI();save();}GUIDE.pg=0;closeShop();}
 
 /* ================= NAUJOVĖS: TRIUŠIAI, ĮVYKIAI, LOBIŲ ŽEMĖLAPIAI, STATULĖLĖS ================= */
