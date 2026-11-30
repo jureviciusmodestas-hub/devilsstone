@@ -2442,7 +2442,12 @@ function charBegin(cx,cy){const o={cx,cy,old:ctx,dpr:Math.min(DPR,1.5)};if(!GFX_
   const p=CH2.p;p.setTransform(1,0,0,1,0,0);p.globalAlpha=1;p.globalCompositeOperation='source-over';p.filter='none';p.clearRect(0,0,w,h);p.setTransform(dp,0,0,dp,(CH2.W/2-cx)*dp,(CH2.H-45-cy)*dp);ctx=p;return o;}
 const _mainCtx=()=>cv.getContext('2d');
 function charEnd(o){if(o.skip)return;const p=CH2.p,s=CH2.s,w=CH2.pcv.width,h=CH2.pcv.height;ctx=o.old;
-  p.save();p.setTransform(1,0,0,1,0,0);p.globalAlpha=1;p.filter='none';p.shadowBlur=0;p.globalCompositeOperation='source-atop';const cx=w/2,cy=h-45*o.dpr;const g=p.createLinearGradient(cx-22*o.dpr,cy-70*o.dpr,cx+22*o.dpr,cy);g.addColorStop(0,'rgba(255,244,220,.16)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(10,10,40,.22)');p.fillStyle=g;p.fillRect(0,0,w,h);p.restore();
+  p.save();p.setTransform(1,0,0,1,0,0);p.globalAlpha=1;p.filter='none';p.shadowBlur=0;p.globalCompositeOperation='source-atop';const cx=w/2,cy=h-45*o.dpr,dp=o.dpr;const g=p.createLinearGradient(cx-22*dp,cy-70*dp,cx+22*dp,cy);g.addColorStop(0,'rgba(255,244,220,.22)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(8,8,34,.3)');p.fillStyle=g;p.fillRect(0,0,w,h);
+  const ao=(lx,ly,r,a)=>{const px=cx+lx*dp,py=cy+ly*dp,rg=p.createRadialGradient(px,py,0,px,py,r*dp);rg.addColorStop(0,`rgba(4,4,16,${a})`);rg.addColorStop(1,'rgba(4,4,16,0)');p.fillStyle=rg;p.fillRect(px-r*dp,py-r*dp,r*2*dp,r*2*dp);};
+  ao(1,-43,5,.32);ao(-6.5,-35,4.5,.22);ao(7,-35,4.5,.22);ao(0,-24.5,7,.2);ao(-1.5,-7,5,.16);ao(1.5,-7,5,.16);
+  const hl=(lx,ly,r,a)=>{const px=cx+lx*dp,py=cy+ly*dp,rg=p.createRadialGradient(px,py,0,px,py,r*dp);rg.addColorStop(0,`rgba(255,250,230,${a})`);rg.addColorStop(1,'rgba(255,250,230,0)');p.fillStyle=rg;p.fillRect(px-r*dp,py-r*dp,r*2*dp,r*2*dp);};
+  hl(5,-51,4,.22);hl(6,-28,3.2,.14);
+  p.restore();
   s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.globalAlpha=1;s.clearRect(0,0,w,h);s.drawImage(CH2.pcv,0,0);s.globalCompositeOperation='source-in';s.fillStyle='rgb(18,12,8)';s.fillRect(0,0,w,h);
   const x=o.cx-CH2.W/2,y=o.cy-(CH2.H-45);
   if(o.cache){const cc=o.cache;if(cc.width!==w||cc.height!==h){cc.width=w;cc.height=h;}const k=cc.getContext('2d');k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,w,h);k.globalAlpha=.75;const d=o.dpr;for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]])k.drawImage(CH2.scv,dx*d,dy*d);k.globalAlpha=1;k.drawImage(CH2.pcv,0,0);ctx.drawImage(cc,x,y,CH2.W,CH2.H);return;}
