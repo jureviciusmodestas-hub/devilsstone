@@ -1267,7 +1267,7 @@ function enterDungeon(dg){setTimeout(adBreak,50);sfx('portal');P.x=dg.start.x;P.
   banner(tx(dg.name),tr('Rekomenduojamas lygis ','Recommended level ')+dg.lvl,'#c48cff');log(tr('Įėjote į požemį: ','Entered dungeon: ')+tx(dg.name),'#c48cff');lastZone=tx(dg.name);}
 function exitDungeon(dg){sfx('portal');P.x=dg.exit.x;P.y=dg.exit.y;P.path=[];P.target=null;P.tpCd=1.5;effects.push({type:'buff',x:P.x,y:P.y,t:0,dur:.9,col:'#a46cf0'});}
 function updateDungeons(dt){if(P.dead)return;if(P.tpCd>0){P.tpCd-=dt;return;}
-  if(inCELL(P.x,P.y)&&dist(P.x,P.y,CELL_GATE.x+.5,CELL_GATE.y+.5)<1.1){sfx('portal');P.tpCd=1.5;P.path=[];P.target=null;effects.push({type:'buff',x:P.x,y:P.y,t:0,dur:.9,col:'#a46cf0'});
+  if(inCELL(P.x,P.y)&&P.y<=CELLY+1.6&&P.x>CELL_CORX0-.7&&P.x<CELL_CORX1+.7){sfx('portal');P.tpCd=1.5;P.path=[];P.target=null;effects.push({type:'buff',x:P.x,y:P.y,t:0,dur:.9,col:'#a46cf0'});
     P.x=TRAIL_START.x;P.y=TRAIL_START.y;
     banner(tr('Sveikas, ','Welcome, ')+P.name,tr('Senasis takelis · eikite į šiaurę, į Aušros kaimelį','The Old Trail · head north to Dawn Village'));
     log(tr('Prasiveržei pro sulūžusias grotas ir akimirksniu atsidūrei lauke! Prie takelio stovi senis su žibintu – spustelėkite ant jo ir pasikalbėkite (jei išdrįsite). Takelis veda į Aušros kaimelį.','You burst through the broken bars and instantly find yourself outside! An old man with a lantern stands by the trail – click him to talk (if you dare). The trail leads to Dawn Village.'),'#c9a45c');
@@ -1275,7 +1275,7 @@ function updateDungeons(dt){if(P.dead)return;if(P.tpCd>0){P.tpCd-=dt;return;}
   for(const dg of DUNGEONS){if(!inDun()&&(dist(P.x,P.y,dg.ent.x,dg.ent.y)<1.25||dist(P.x,P.y,dg.cave.x+.5,dg.cave.y+.5)<1.3)){if(dg.raid&&partySize()<3){P.tpCd=2;P.x=dg.exit.x;P.y=dg.exit.y;P.path=[];banner('🔥 '+tx(dg.name),tr('Įeiti gali tik 3 žaidėjų grupė','Only a party of 3 players may enter'),'#ff8a5a');log(tr('Baubo urvas: įeiti gali tik 3 žaidėjų grupė. Sukurkite grupę ir ateikite kartu.',"Baubas' Lair: only a party of 3 players may enter. Form a party and come together."),'#ff8a5a');sfx('enchant_fail');return;}enterDungeon(dg);return;}if(inDun()&&dunAt(P.x,P.y)===dg&&dist(P.x,P.y,dg.portal.x,dg.portal.y)<.7){exitDungeon(dg);return;}
     if(dg.bexit&&dg.bexitM&&!dg.bexitM.dead)dg.bexit=null;
     if(dg.bexit&&inDun()&&dunAt(P.x,P.y)===dg&&dist(P.x,P.y,dg.bexit.x,dg.bexit.y)<.7){exitDungeon(dg);return;}}}
-function drawDungeonMarks(){if(inCELLP()){const[sx,sy]=toScreen(CELL_GATE.x+.5,CELL_GATE.y+.5);ctx.save();ctx.globalCompositeOperation='lighter';for(let r=0;r<3;r++){ctx.strokeStyle=`rgba(${140+r*30},${120+r*40},255,${.7-r*.18})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(sx,sy,22-r*6+Math.sin(time*4+r)*2,10-r*3,time*.5*(r%2?1:-1),0,6.283);ctx.stroke();}ctx.restore();addLight(sx,sy,110,.9);label(tr('Sulūžusios grotos','Broken bars'),sx,sy-18,'#c8b8ff');
+function drawDungeonMarks(){if(inCELLP()){const[sx,sy]=toScreen(CELL_GATE.x+.5,CELL_GATE.y+.5);ctx.save();ctx.globalCompositeOperation='lighter';for(let r=0;r<3;r++){ctx.strokeStyle=`rgba(${140+r*30},${120+r*40},255,${.7-r*.18})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(sx,sy,42-r*10+Math.sin(time*4+r)*3,20-r*5,time*.5*(r%2?1:-1),0,6.283);ctx.stroke();}ctx.restore();addLight(sx,sy,150,.9);label(tr('Sulūžusios grotos','Broken bars'),sx,sy-26,'#c8b8ff');
     const[gx,gy]=toScreen(CELL_GATE.x+.5,CELL_GATE.y+2.4);ctx.save();ctx.translate(gx,gy);ctx.rotate(-.07);
     ctx.fillStyle='#241a12';ctx.fillRect(-19,-4,4,32);ctx.fillRect(15,-9,4,32);
     ctx.save();ctx.rotate(.06);ctx.fillStyle='#3a2a1c';ctx.fillRect(-27,-19,57,23);ctx.strokeStyle='#140d08';ctx.lineWidth=2;ctx.strokeRect(-27,-19,57,23);
@@ -5632,7 +5632,7 @@ $i('cfNo').onclick=()=>{$i('confirm').classList.add('hidden');pending=null;};
 let INVM=null;
 let TUT_SLOT=null,TUT_EL=null,TUT_IV=null;
 function showTutArrow(){if(TUT_SLOT===null)return;
-  if(!TUT_EL){TUT_EL=document.createElement('div');TUT_EL.style.cssText='position:fixed;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;transition:left .15s,top .15s;';
+  if(!TUT_EL){TUT_EL=document.createElement('div');TUT_EL.style.cssText='position:fixed;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;left:-999px;top:-999px;';
     TUT_EL.innerHTML=`<div style="background:#2a1f12;border:2px solid #ffcf6a;color:#ffe8b0;font-weight:bold;font-size:14px;padding:5px 12px;border-radius:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5);margin-bottom:2px;text-align:center">Užsidėk ginklą<br><span style="font-size:11px;font-weight:normal;color:#d8c49a">Equip your weapon</span></div><div id="tutArrowIcon" style="font-size:30px;color:#ffcf6a;text-shadow:0 2px 4px rgba(0,0,0,.6);animation:tutBounce 1s infinite">⬇</div>`;
     document.body.appendChild(TUT_EL);
     if(!$i('tutArrowStyle')){const st=document.createElement('style');st.id='tutArrowStyle';st.textContent='@keyframes tutBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}';document.head.appendChild(st);}}
@@ -5640,8 +5640,8 @@ function showTutArrow(){if(TUT_SLOT===null)return;
 function positionTutArrow(){if(TUT_SLOT===null||!TUT_EL)return;
   if(!P||pInv.classList.contains('hidden')||!P.eq||!P.inv){TUT_EL.style.display='none';return;}
   const cell=pInv.querySelector(`[data-inv="${TUT_SLOT}"]`);if(!cell){TUT_EL.style.display='none';return;}
-  TUT_EL.style.display='flex';const r=cell.getBoundingClientRect();
-  TUT_EL.style.left=(r.left+r.width/2)+'px';TUT_EL.style.top=(r.top-56)+'px';TUT_EL.style.transform='translateX(-50%)';}
+  TUT_EL.style.display='flex';const r=cell.getBoundingClientRect(),eh=TUT_EL.offsetHeight||70;
+  TUT_EL.style.left=(r.left+r.width/2)+'px';TUT_EL.style.top=(r.top-eh-6)+'px';TUT_EL.style.transform='translateX(-50%)';}
 function hideTutArrow(){TUT_SLOT=null;if(TUT_IV){clearInterval(TUT_IV);TUT_IV=null;}if(TUT_EL)TUT_EL.remove();TUT_EL=null;}
 pInv.addEventListener('click',e=>{const c=e.target&&e.target.closest&&e.target.closest('[data-mb]');if(!c||!P)return;e.stopPropagation();e.preventDefault();mbClick(+c.dataset.mb,e);},true);
 function mbClick(j,e){if(!P)return;hideTip();const B=MBAG(),it=B[j];if(!it)return;
