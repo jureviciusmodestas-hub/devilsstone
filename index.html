@@ -1113,9 +1113,9 @@ const inDun=()=>!!(P&&P.x>=WORLD&&!inAN(P.x,P.y)&&!inZN(P.x,P.y));
   for(let y=CELLY;y<CELLY+CELLH;y++)for(let x=CELLX;x<CELLX+CELLW;x++){const i=I(x,y);
     const outer=x===CELLX||x===CELLX+CELLW-1||y===CELLY||y===CELLY+CELLH-1;
     const open=!outer&&(y>=CELL_ROOMY0||(x>=CELL_CORX0&&x<CELL_CORX1));
-    tiles[i]=T_DFLOOR;TCOL[i]=open?`hsl(228,12%,${36+((x+y)%2)*6}%)`:'hsl(224,10%,19%)';objs[i]=open?0:O_WALL;}
+    tiles[i]=T_DFLOOR;TCOL[i]=open?`hsl(220,5%,${54+((x+y)%2)*8}%)`:'hsl(220,6%,30%)';objs[i]=open?0:O_WALL;}
   // sulūžusios grotos (išėjimas) viršuje, koridoriaus gale
-  objs[I(CELL_GATE.x,CELL_GATE.y)]=0;TCOL[I(CELL_GATE.x,CELL_GATE.y)]='hsl(228,14%,40%)';
+  objs[I(CELL_GATE.x,CELL_GATE.y)]=0;TCOL[I(CELL_GATE.x,CELL_GATE.y)]='hsl(220,6%,58%)';
   objs[I(CELL_GATE.x-2,CELL_GATE.y+1)]=O_TORCH;objs[I(CELL_GATE.x+2,CELL_GATE.y+1)]=O_TORCH;
   // deglai palei koridorių
   for(let y=CELLY+2;y<CELL_ROOMY0;y+=3){objs[I(CELL_CORX0-1,y)]=O_TORCH;objs[I(CELL_CORX1,y)]=O_TORCH;}
