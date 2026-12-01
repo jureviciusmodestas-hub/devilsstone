@@ -450,7 +450,7 @@ body.touch .zcgrid{grid-template-columns:repeat(4,1fr)}body.touch .zcc{padding:6
       <button class="hbtn" id="bInv"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg)" d="M9 3.5a3 3 0 0 1 6 0V5h1.5A3.5 3.5 0 0 1 20 8.5V19a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19V8.5A3.5 3.5 0 0 1 7.5 5H9zm1.6 1.5h2.8V3.6a1.4 1.4 0 0 0-2.8 0zM7 11v6.5h10V11h-3v1.6h-4V11z"/></svg><em class="kb">I</em></button>
       <button class="hbtn" id="bTal"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg)" d="M12 1.8l2.3 6.1 6.5.3-5.1 4 1.8 6.3L12 14.9l-5.5 3.6 1.8-6.3-5.1-4 6.5-.3z"/><circle cx="12" cy="10.6" r="2" fill="#5a1410"/><path fill="url(#hg)" d="M11 18.5h2V22h-2z"/></svg><em class="kb">T</em><span class="dot hidden" id="dotT"></span></button>
       <button class="hbtn hidden" id="bHorse" style="font-size:16px" title="J">🐎</button>
-      <button class="hbtn" id="bPrem" style="font-size:16px" title="Premium Shop">💎</button>
+      <button class="hbtn hidden" id="bPrem" style="font-size:16px" title="Premium Shop">💎</button>
       <button class="hbtn" id="bRank"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg)" d="M7 3h10v2h3v2.5A4.5 4.5 0 0 1 16.3 12a5 5 0 0 1-3.3 2.4V17h3v2.5H8V17h3v-2.6A5 5 0 0 1 7.7 12 4.5 4.5 0 0 1 4 7.5V5h3zm0 4H6v.5a2.5 2.5 0 0 0 1.2 2.1A6 6 0 0 1 7 8zm10 0v1a6 6 0 0 1-.2 1.6A2.5 2.5 0 0 0 18 7.5V7z"/><path fill="url(#hg)" d="M6 20.5h12V22H6z"/></svg><em class="kb">R</em></button>
       <button class="hbtn" id="bQLog" title="L" style="font-size:17px">📜<em class="kb">L</em><span class="dot hidden" id="dotQ"></span></button>
       <button class="hbtn" id="bAch"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#a8262a" d="M6 2h4l2.4 6.2L10.2 9zM18 2h-4l-2.4 6.2 2.2.8z"/><circle cx="12" cy="15" r="6.2" fill="url(#hg)"/><circle cx="12" cy="15" r="4.2" fill="none" stroke="#7a5420" stroke-width="1"/><path fill="#7a5420" d="M12 11.9l.95 1.95 2.15.3-1.55 1.5.37 2.13L12 16.8l-1.92 1 .37-2.13-1.55-1.5 2.15-.3z"/></svg><em class="kb">P</em></button>
@@ -4997,6 +4997,8 @@ function drawDragonBody(walking,ph){const st=walking?Math.sin(ph):0,w=['#5a5e68'
 setInterval(()=>{const b=$i('bHorse');if(b)b.classList.toggle('hidden',!(isHorseOwner()&&P&&P.horse));},1000);
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#bHorse')&&P)mountHorse(!P.mounted);});
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#bPrem')&&P)openPremiumShop();});
+const PREM_READY=!Object.values(window.PREM_LINKS||{}).some(u=>/REPLACE/.test(u));
+setInterval(()=>{const b=$i('bPrem');if(b)b.classList.toggle('hidden',!PREM_READY);},1000);
 addEventListener('keydown',e=>{if(!P||(e.target&&e.target.tagName==='INPUT'))return;if((e.key==='j'||e.key==='J')&&isHorseOwner()&&P.horse)mountHorse(!P.mounted);});
 NPCS.push({name:['Vėlių sargas Ramojus','Ramojus, Keeper of Souls'],role:['Užduotys','Quests'],x:AN_ENT.x+2.6,y:AN_ENT.y-1.4,shop:'quest',an:true});
 NPCS.push({name:['Karžygio vėlė Vytis','Vytis, Spirit of a Warrior'],role:['Sunkios užduotys','Hard quests'],x:AN_ENT.x-1.4,y:AN_ENT.y+2.6,shop:'captain',an:true});
