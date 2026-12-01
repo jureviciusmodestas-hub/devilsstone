@@ -5633,7 +5633,7 @@ let INVM=null;
 let TUT_SLOT=null,TUT_EL=null,TUT_IV=null;
 function showTutArrow(){if(TUT_SLOT===null)return;
   if(!TUT_EL){TUT_EL=document.createElement('div');TUT_EL.style.cssText='position:fixed;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;transition:left .15s,top .15s;';
-    TUT_EL.innerHTML=`<div style="background:#2a1f12;border:2px solid #ffcf6a;color:#ffe8b0;font-weight:bold;font-size:14px;padding:5px 12px;border-radius:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5);margin-bottom:2px">${tx(tr('Užsidėk ginklą','Equip your weapon'))}</div><div id="tutArrowIcon" style="font-size:30px;color:#ffcf6a;text-shadow:0 2px 4px rgba(0,0,0,.6);animation:tutBounce 1s infinite">⬇</div>`;
+    TUT_EL.innerHTML=`<div style="background:#2a1f12;border:2px solid #ffcf6a;color:#ffe8b0;font-weight:bold;font-size:14px;padding:5px 12px;border-radius:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5);margin-bottom:2px;text-align:center">Užsidėk ginklą<br><span style="font-size:11px;font-weight:normal;color:#d8c49a">Equip your weapon</span></div><div id="tutArrowIcon" style="font-size:30px;color:#ffcf6a;text-shadow:0 2px 4px rgba(0,0,0,.6);animation:tutBounce 1s infinite">⬇</div>`;
     document.body.appendChild(TUT_EL);
     if(!$i('tutArrowStyle')){const st=document.createElement('style');st.id='tutArrowStyle';st.textContent='@keyframes tutBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}';document.head.appendChild(st);}}
   TUT_EL.style.display='';if(TUT_IV)clearInterval(TUT_IV);TUT_IV=setInterval(positionTutArrow,120);positionTutArrow();}
