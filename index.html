@@ -3264,6 +3264,7 @@ Object.assign(MON3,{
 function mon3Outline(src,TD){const W=src.width,H=src.height,o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d'),t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d');
   tc.drawImage(src,0,0);tc.globalCompositeOperation='source-in';tc.fillStyle='rgba(14,9,6,.9)';tc.fillRect(0,0,W,H);const d=Math.max(1,TD*.85);
   for(const[dx,dy]of[[-d,0],[d,0],[0,-d],[0,d]])c.drawImage(t,dx,dy);c.drawImage(src,0,0);return o;}
+const LO_TINT={lape:'hue-rotate(-45deg) saturate(2.2) brightness(1.05)',ragana:'hue-rotate(220deg) saturate(1.7) brightness(.95)',lokys:'hue-rotate(150deg) saturate(.85) brightness(.72)',trolis:'hue-rotate(80deg) saturate(1.6) brightness(.95)',salamandra:'hue-rotate(-50deg) saturate(2.4) brightness(1.1)',jriteris:'saturate(.3) brightness(.45)'};
 function mon3Draw(m,a){const f=MON3[m.t.look||m.type];if(!f||!GFX_HI)return false;const mv=!!m.moving,N=mv?8:6,ph=((a/6.2832)%1+1)%1,fi=Math.floor(ph*N),aq=m.atk>0?Math.min(3,1+Math.floor(m.atk*20)):0,s=mSize(m),sq=Math.max(1,Math.round(s*4)/4);
   const key=(m.t.look||m.type)+'|'+m.type+'|'+(mv?1:0)+'|'+fi+'|'+aq+'|'+sq+'|'+DPR;let c=MON3_C.get(key);
   if(!c){if(MON3_B>=4)return false;MON3_B++;const TD=Math.min(DPR,1.5)*sq,CW=150,CHh=130,OX=75,OY=112;const cv=document.createElement('canvas');cv.width=Math.ceil(CW*TD);cv.height=Math.ceil(CHh*TD);const c2=cv.getContext('2d');c2.setTransform(TD,0,0,TD,OX*TD,OY*TD);
@@ -3279,7 +3280,8 @@ function drawMonster(m,cx,cy){const s=mSize(m);let alpha=1;if(m.dead){alpha=1-m.
   ctx.scale(m.face*s,s);ctx.translate(m.atk*14,0);const a=m.anim*(m.moving?10:2.5),sw=Math.sin(a);
   if(m.t.an&&m.t.look!=='slibinas'){ctx.save();ctx.globalAlpha*=.35;ctx.fillStyle='#7fb0ff';ctx.beginPath();ctx.ellipse(0,0,18,7,0,0,6.283);ctx.fill();ctx.restore();}
   if(m.type==='baubas'){if(m.jumpT>0){ctx.translate(0,-Math.sin((1-m.jumpT/m.jumpD)*Math.PI)*70);}const pu=.5+.5*Math.sin(time*6);ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-30,4,0,-30,70);g.addColorStop(0,`rgba(255,120,20,${.35+pu*.2})`);g.addColorStop(1,'rgba(255,60,0,0)');ctx.fillStyle=g;ctx.fillRect(-80,-110,160,130);ctx.restore();}
-  if(!mon3Draw(m,a))switch(m.t.lo||m.t.look||m.type){
+  if(!mon3Draw(m,a)){const _tint=LO_TINT[m.type];if(_tint)ctx.filter=_tint;
+  switch(m.t.lo||m.t.look||m.type){
   case'dummy':drawDummy(m);break;
   case'slibinas':drawSlibinas(m);break;
   case'gladiator':if(GFX_HI){drawFolk({x:m.id||1,spec:GLAD_SPEC},1);}else drawGladiator(m);break;
@@ -3353,6 +3355,7 @@ function drawMonster(m,cx,cy){const s=mSize(m);let alpha=1;if(m.dead){alpha=1-m.
     ell(-9,-39,6,4,'#3a1a4a');ell(9,-39,6,4,'#3a1a4a');circ(0,-47,9,'#1a0a22');poly([-8,-54,-6,-62,-3,-56,0,-64,3,-56,6,-62,8,-54],'#e0b84a');
     ctx.shadowColor='#ff3bf0';ctx.shadowBlur=10;circ(-3,-47,1.8,'#ff7af5');circ(3,-47,1.8,'#ff7af5');
     ctx.strokeStyle='#3a2a1a';ctx.lineWidth=2.5;line(15,0,15,-58);circ(15,-61,4.5,'#d04bff');ctx.shadowBlur=0;break;}}
+  if(_tint)ctx.filter='none';}
   if(m.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,m.flash/.12)*.5;const fg=ctx.createRadialGradient(0,-16,2,0,-16,20);fg.addColorStop(0,'rgba(255,255,255,1)');fg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=fg;ctx.fillRect(-22,-40,44,44);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;}
   ctx.restore();}
 
@@ -6423,9 +6426,18 @@ function adReady(){if(ADS.want){ADS.want=false;adBreak();}}
 function adPause(){ADS.paused=true;try{if(AUD.master)AUD.master.gain.value=0;if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}clearTimeout(ADS.t);ADS.t=setTimeout(adResume,60000);}
 function adResume(){clearTimeout(ADS.t);if(!ADS.paused)return;ADS.paused=false;last=performance.now();try{if(AUD.master)AUD.master.gain.value=AUD.on?.8:0;}catch(e){}}
 const FXQ={on:true,ema:16,lo:0,hi:0,t0:0};
+function gfxAskPrompt(){try{if(localStorage.getItem('sz_gfxAsk'))return true;if(pending||!$i('confirm').classList.contains('hidden'))return false;
+  localStorage.setItem('sz_gfxAsk','1');
+  askConfirm('⚙️ '+tr('Pastebėjome, kad žaidimas strigo','We noticed the game was lagging'),
+    tr('Atrodo, kad su dabartine grafika žaidimas gali strigti jūsų kompiuteryje.<br><br>Galime perjungti į <b>greitesnę grafiką</b> – vaizdas bus paprastesnis, bet veiks sklandžiau. O jei jums patinka toks vaizdas, net su trūkčiojimu – visai gerai palikti kaip yra, sprendimas jūsų! Nustatymą bet kada galite pakeisti meniu (🎨).','It looks like the game may be lagging on your computer with the current graphics.<br><br>We can switch to <b>faster graphics</b> – it will look simpler, but run more smoothly. And if you like it the way it looks now, even with some stutter – that\'s fine too, it\'s your call! You can change this anytime in the menu (🎨).'),
+    tr('Taip, pagreitink','Yes, make it faster'),()=>{if(GFX_HI)toggleGfx();setTimeout(()=>{try{banner('✅ '+tr('Grafika pritaikyta jūsų kompiuteriui','Graphics adapted to your computer'),tr('Perjungėme į greitą grafiką, kad žaidimas veiktų sklandžiau. Galite keisti ☰ → 🎨.','We switched to fast graphics so the game runs more smoothly. You can change this anytime via ☰ → 🎨.'),'#9cff9c');log(tr('⚙️ Grafika automatiškai pritaikyta: perjungta į greitą režimą dėl pastebėto trūkčiojimo.','⚙️ Graphics auto-adjusted: switched to fast mode due to detected lag.'),'#9cff9c');}catch(e){}},200);});
+  const no=$i('cfNo');if(no)no.textContent=tr('Ne, man patinka šitaip','No, I like it this way');
+  return true;}catch(e){return true;}}
+let GFXASK_T=0;
 function fxTick(now){const f=now-(FXQ.last||now);FXQ.last=now;if(!P||document.hidden||f<=0||f>3000)return;FXQ.ema+=(f-FXQ.ema)*.05;
   if(FXQ.on){if(FXQ.ema>22){FXQ.lo+=f;if(FXQ.lo>2500){FXQ.on=false;FXQ.lo=0;FXQ.hi=0;if(TOUCH&&!TLOW){TLOW=1;try{resize();}catch(e){}}}}else FXQ.lo=Math.max(0,FXQ.lo-f*.5);}
-  else{if(FXQ.ema<18.5){FXQ.hi+=f;if(FXQ.hi>20000){FXQ.on=true;FXQ.hi=0;}}else FXQ.hi=0;}}
+  else{if(FXQ.ema<18.5){FXQ.hi+=f;if(FXQ.hi>20000){FXQ.on=true;FXQ.hi=0;}}else FXQ.hi=0;}
+  if(GFX_HI&&!TOUCH&&FXQ.ema>27){GFXASK_T+=f;if(GFXASK_T>3000&&gfxAskPrompt())GFXASK_T=0;}else GFXASK_T=Math.max(0,GFXASK_T-f);}
 const FXOK=()=>GFX_HI&&!GFX_MID&&FXQ.on&&!TOUCH;
 let LOOP_ACC=0;const LOOPERR={n:0,t:0};function loop(now){fxTick(now);if(GFX_MID){LOOP_ACC+=now-(loop.l||now);loop.l=now;if(LOOP_ACC<31){requestAnimationFrame(loop);return;}LOOP_ACC%=33;}else loop.l=now;let dt=Math.min(.2,Math.max(0,(now-last)/1000));last=now;try{if(P&&!ADS.paused){while(dt>.05){update(.05);dt-=.05;}update(dt);}}catch(e){loopErr(e,'u');}try{render();}catch(e){loopErr(e,'r');try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}catch(_){}}requestAnimationFrame(loop);}
 function loopErr(e,w){LOOPERR.n++;if(Date.now()-LOOPERR.t>5000){LOOPERR.t=Date.now();try{console.error('loop '+w,e);}catch(_){}}}
