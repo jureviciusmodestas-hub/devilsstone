@@ -10,6 +10,15 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07040a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Velnio Akmuo">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -441,6 +450,7 @@ body.touch .zcgrid{grid-template-columns:repeat(4,1fr)}body.touch .zcc{padding:6
       <button class="hbtn" id="bInv"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg)" d="M9 3.5a3 3 0 0 1 6 0V5h1.5A3.5 3.5 0 0 1 20 8.5V19a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19V8.5A3.5 3.5 0 0 1 7.5 5H9zm1.6 1.5h2.8V3.6a1.4 1.4 0 0 0-2.8 0zM7 11v6.5h10V11h-3v1.6h-4V11z"/></svg><em class="kb">I</em></button>
       <button class="hbtn" id="bTal"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg)" d="M12 1.8l2.3 6.1 6.5.3-5.1 4 1.8 6.3L12 14.9l-5.5 3.6 1.8-6.3-5.1-4 6.5-.3z"/><circle cx="12" cy="10.6" r="2" fill="#5a1410"/><path fill="url(#hg)" d="M11 18.5h2V22h-2z"/></svg><em class="kb">T</em><span class="dot hidden" id="dotT"></span></button>
       <button class="hbtn hidden" id="bHorse" style="font-size:16px" title="J">🐎</button>
+      <button class="hbtn" id="bPrem" style="font-size:16px" title="Premium Shop">💎</button>
       <button class="hbtn" id="bRank"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg)" d="M7 3h10v2h3v2.5A4.5 4.5 0 0 1 16.3 12a5 5 0 0 1-3.3 2.4V17h3v2.5H8V17h3v-2.6A5 5 0 0 1 7.7 12 4.5 4.5 0 0 1 4 7.5V5h3zm0 4H6v.5a2.5 2.5 0 0 0 1.2 2.1A6 6 0 0 1 7 8zm10 0v1a6 6 0 0 1-.2 1.6A2.5 2.5 0 0 0 18 7.5V7z"/><path fill="url(#hg)" d="M6 20.5h12V22H6z"/></svg><em class="kb">R</em></button>
       <button class="hbtn" id="bQLog" title="L" style="font-size:17px">📜<em class="kb">L</em><span class="dot hidden" id="dotQ"></span></button>
       <button class="hbtn" id="bAch"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#a8262a" d="M6 2h4l2.4 6.2L10.2 9zM18 2h-4l-2.4 6.2 2.2.8z"/><circle cx="12" cy="15" r="6.2" fill="url(#hg)"/><circle cx="12" cy="15" r="4.2" fill="none" stroke="#7a5420" stroke-width="1"/><path fill="#7a5420" d="M12 11.9l.95 1.95 2.15.3-1.55 1.5.37 2.13L12 16.8l-1.92 1 .37-2.13-1.55-1.5 2.15-.3z"/></svg><em class="kb">P</em></button>
@@ -539,7 +549,12 @@ body.touch .zcgrid{grid-template-columns:repeat(4,1fr)}body.touch .zcc{padding:6
 </div>
 
 <script>window.IS_PWA=1;window.SUPPORT_URL='https://mode122.itch.io/devils-stone-velnio-akmuo/purchase';</script>
+<script>window.IS_PWA=1;window.SUPPORT_URL='https://mode122.itch.io/devils-stone-velnio-akmuo/purchase';</script>
 <script>window.ONLINE_DB='https://devil-s-stone-default-rtdb.europe-west1.firebasedatabase.app';</script>
+<script>
+window.PREM_LINKS={mount_perkuno:'https://buy.stripe.com/REPLACE_mount',skin_auksinis:'https://buy.stripe.com/REPLACE_skin1',skin_sesio:'https://buy.stripe.com/REPLACE_skin2'};
+window.REDEEM_FN='https://europe-west1-devil-s-stone.cloudfunctions.net/redeemCode';
+</script>
 <script>
 /*IIFE*/(()=>{
 
@@ -1444,7 +1459,7 @@ let SLOTS_DATA=loadSlots();
 function writeSlots(){try{for(const d of SLOTS_DATA)if(d)d._s=slotSig(d);const j=JSON.stringify(SLOTS_DATA);localStorage.setItem(SAVE_KEY,j);SZ_STOK=(localStorage.getItem(SAVE_KEY)===j);}catch(e){SZ_STOK=false;}if(SZ_STOK===false)sz_warnNoSave();}
 function sz_testStorage(){try{const k='__sz_t'+Date.now();localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok;}catch(e){return false;}}
 let SZ_STOK=null;
-function save(){if(!P||P.slot==null)return;const d={};for(const k of['ngB','goatK','ngSeen2','gift24','dly','wk','helpDay','helpN','helpPot','supQ','boarM','onBoar','goat','gtPost','gdPost','peakLvl','znSeen','potHP2','potMP2','skUp','axe','bookK','supc','supN','statues','statueDone','tmapId','intro','name','cls','lvl','xp','pts','tp','tal','quest','qdone','letters','lround','mats','side','skills','rmb','stats','dausos','ach','arena','gq','bank','str','agi','vit','ene','hp','mp','gold','potHP','potMP','inv','eq','gift1','giftMsg','gift2','giftMsg2','mk','ek','legend','lgPost','superLegend','slPost','anSeen','lgPost2','slPost2','rs','renamed1','horse','mounted','tattoo','kiss1','gift3','giftMsg3','gift4','giftMsg4','gift5','giftMsg5','gift6','giftMsg6','uniMsg','mbag','godBack','lvset','lvsetMsg','books','ng','god','godFix','ngRuns','ngSeen','bgComp','bgMsg','setDone','invExt'])d[k]=P[k];d.itemId=ITEMID;if(!P.dead&&!DUEL&&!inArena(P.x,P.y)&&walkable(P.x,P.y)){d.px=Math.round(P.x*100)/100;d.py=Math.round(P.y*100)/100;}else{d.px=null;d.py=null;}if(!slotOk(d)){P.cheat=true;return;}SLOTS_DATA[P.slot]=d;writeSlots();}
+function save(){if(!P||P.slot==null)return;const d={};for(const k of['ngB','goatK','ngSeen2','gift24','dly','wk','helpDay','helpN','helpPot','supQ','boarM','onBoar','goat','gtPost','gdPost','peakLvl','znSeen','potHP2','potMP2','skUp','axe','bookK','supc','supN','statues','statueDone','tmapId','intro','name','cls','lvl','xp','pts','tp','tal','quest','qdone','letters','lround','mats','side','skills','rmb','stats','dausos','ach','arena','gq','bank','str','agi','vit','ene','hp','mp','gold','potHP','potMP','inv','eq','gift1','giftMsg','gift2','giftMsg2','mk','ek','legend','lgPost','superLegend','slPost','anSeen','lgPost2','slPost2','rs','renamed1','horse','mounted','tattoo','premiumItems','kiss1','gift3','giftMsg3','gift4','giftMsg4','gift5','giftMsg5','gift6','giftMsg6','uniMsg','mbag','godBack','lvset','lvsetMsg','books','ng','god','godFix','ngRuns','ngSeen','bgComp','bgMsg','setDone','invExt'])d[k]=P[k];d.itemId=ITEMID;if(!P.dead&&!DUEL&&!inArena(P.x,P.y)&&walkable(P.x,P.y)){d.px=Math.round(P.x*100)/100;d.py=Math.round(P.y*100)/100;}else{d.px=null;d.py=null;}if(!slotOk(d)){P.cheat=true;return;}SLOTS_DATA[P.slot]=d;writeSlots();}
 setInterval(save,15000);setInterval(()=>{try{if(P&&invNorm())refreshInv();}catch(e){}},1000);setInterval(()=>{if(P&&!document.hidden)try{refreshQuest();}catch(e){}},60000);setInterval(()=>{try{if(P)partyChatFit();}catch(e){}},700);setInterval(()=>{try{if(P&&P.legend)netPostLegend();}catch(e){}},60000);setInterval(()=>{try{const el=$i('mode');if(NET.on&&P){el.textContent='🌐 '+tr('Prisijungę: ','Online: ')+NET.online;el.style.color='#9cff9c';}}catch(e){}},1000);setInterval(()=>{try{if(P&&typeof EVENT!=='undefined'&&EVENT.m&&!EVENT.m.dead)refreshQuest();}catch(e){}},1000);addEventListener('beforeunload',save);
 
 /* ================= KELIO PAIEŠKA (A*) ================= */
@@ -2498,7 +2513,8 @@ function drawFrontArm3(gl,arm,c){const sw0=armIdleSw(),S0=[6.3,-38.8],Hn0=c==='k
 const HERO_C=new Map();
 function heroKey(walking){const E=P.eq,sig=k=>{const it=E[k];return it?(it.kind[0]+(it.tier|0)+'.'+(it.plus|0)+(it.unique?'u':'')+(it.cls?it.cls[0]:'')):'-';};
   const wf=walking?Math.floor((((P.walk*WSPD)/(Math.PI*2))%1+1)%1*10):-1,idf=walking?0:Math.floor((time*5)%10),af=P.atkAnim>0?Math.min(3,Math.ceil(P.atkAnim/.25*3)):0,bl=(!walking&&(time%4.3)<.13)?1:0;
-  return{key:[P.cls,P.face,P.mounted&&!P.dead?1:(RIDE?2:0),P.dead?1:0,P.god?1:0,S.set,sig('weapon'),sig('helm'),sig('armor'),sig('pants'),sig('gloves'),sig('boots'),sig('amulet'),wf,idf,af,bl].join('|'),wf,idf,af,bl};}
+  const skf=P.cls==='knight'&&hasPrem('skin_auksinis')?'SA':P.cls==='wizard'&&hasPrem('skin_sesio')?'SB':'-';
+  return{key:[P.cls,P.face,P.mounted&&!P.dead?1:(RIDE?2:0),P.dead?1:0,P.god?1:0,S.set,skf,sig('weapon'),sig('helm'),sig('armor'),sig('pants'),sig('gloves'),sig('boots'),sig('amulet'),wf,idf,af,bl].join('|'),wf,idf,af,bl};}
 
 /* ===== Veikėjų piešimas v2: kontūras, šviesa, veidas ===== */
 const CH2={pcv:document.createElement('canvas'),scv:document.createElement('canvas'),W:150,H:175};CH2.p=CH2.pcv.getContext('2d');CH2.s=CH2.scv.getContext('2d');
@@ -2549,7 +2565,8 @@ function drawPlayerBody0(cx,cy){const c=P.cls,E=P.eq,walking=P.walking&&!P.dead;
   if(_spr){HERO_C.delete(_hk.key);HERO_C.set(_hk.key,_spr);ctx.drawImage(_spr,cx-CH2.W/2,cy-(CH2.H-45),CH2.W,CH2.H);}else{
   if(_hk){if(_hk.wf>=0)P.walk=(_hk.wf/10*Math.PI*2)/WSPD;P.atkAnim=_hk.af/3*.25;time=_hk.wf>=0?_hk.wf*.1:_hk.idf/5;ph=walking?P.walk*WSPD:0;sw=Math.sin(ph);bob=walking?Math.abs(Math.cos(ph))*1.3:Math.sin(time*2)*.5;}else _bl=(!walking&&(time%4.3)<.13)?1:0;
   const _co=charBegin(cx,cy);if(_hk&&!_co.skip)_co.cache=document.createElement('canvas');ctx.save();ctx.translate(cx,cy);if(P.dead)ctx.globalAlpha=.45;
-  ctx.scale(P.face,1);if(P.mounted&&!P.dead){drawHorseBody(walking,ph*.8,null,uniName(P.name),dragonName(P.name));ctx.translate(-4,-11);rideSaddle(0,-20,1);}else if(RIDE)rideSaddle(0,-19,.75);ctx.translate(0,-bob);if(!walking&&!P.dead&&!P.mounted)ctx.translate(armIdleSw()*.18,0);else if(walking&&!P.dead&&!P.mounted)ctx.translate(Math.sin(ph)*.55,0);if(P.god&&!P.dead)drawWings();
+  const _skTint=P.cls==='knight'&&hasPrem('skin_auksinis')?'sepia(1) saturate(3) hue-rotate(5deg) brightness(1.2)':P.cls==='wizard'&&hasPrem('skin_sesio')?'sepia(1) saturate(4) hue-rotate(250deg) brightness(.75)':null;if(_skTint)ctx.filter=_skTint;
+  ctx.scale(P.face,1);if(P.mounted&&!P.dead){const _thunder=hasPrem('mount_perkuno')&&!uniName(P.name)&&!dragonName(P.name);drawHorseBody(walking,ph*.8,_thunder?['#171626','#0b0a14','#3a2a7a']:null,uniName(P.name),dragonName(P.name));ctx.translate(-4,-11);rideSaddle(0,-20,1);}else if(RIDE)rideSaddle(0,-19,.75);ctx.translate(0,-bob);if(!walking&&!P.dead&&!P.mounted)ctx.translate(armIdleSw()*.18,0);else if(walking&&!P.dead&&!P.mounted)ctx.translate(Math.sin(ph)*.55,0);if(P.god&&!P.dead)drawWings();
   const arm=E.armor;
   if(c==='knight'){const t=arm?TIERS[arm.tier]:null,cc=!arm||arm.tier<2?'#8a1c1c':arm.tier===7?'rgba(95,230,255,.7)':arm.tier===5?'#b3261e':t.dk,wv=Math.sin(time*2.1+ph*.5)*3.2+Math.sin(time*4.3+1.4)*1.1+(walking?-2.6:0);
     ctx.fillStyle=cc;ctx.beginPath();ctx.moveTo(-5,-42);ctx.quadraticCurveTo(-13,-28,-17+wv,-6);ctx.quadraticCurveTo(-10,-4+wv*.3,-3,-8);ctx.lineTo(-1,-40);ctx.closePath();ctx.fill();
@@ -2568,7 +2585,7 @@ function drawPlayerBody0(cx,cy){const c=P.cls,E=P.eq,walking=P.walking&&!P.dead;
   else if(E.amulet){const t=TIERS[E.amulet.tier];ctx.strokeStyle=t.trim==='#ffffff'?'#e8e8e8':t.trim;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-3,-42);ctx.lineTo(1,-37);ctx.lineTo(5,-42);ctx.stroke();glowOn(t.glow||'#ff3b5c',6);circ(1,-36,1.6,t.glow||'#e0283c');glowOff();}
   drawFrontArm3(E.gloves,arm,c);
   if(E.weapon)drawWeaponInHand(E.weapon,c);
-  ctx.restore();charEnd(_co);if(_hk&&_co.cache){HERO_C.set(_hk.key,_co.cache);if(HERO_C.size>(TOUCH?120:200))HERO_C.delete(HERO_C.keys().next().value);}
+  if(_skTint)ctx.filter='none';ctx.restore();charEnd(_co);if(_hk&&_co.cache){HERO_C.set(_hk.key,_co.cache);if(HERO_C.size>(TOUCH?120:200))HERO_C.delete(HERO_C.keys().next().value);}
   P.walk=_sv[0];P.atkAnim=_sv[1];time=_sv[2];}
   if(P.flash>0){ctx.save();ctx.translate(cx,cy);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,P.flash/.12)*.45;ell(1,-28-(P.mounted?30:0),13,26,'rgba(255,200,200,1)');ctx.restore();}const mo=P.mounted&&!P.dead?28:0;label(P.name+(P.tattoo?' 🐱':''),cx,cy-82-mo,'#dff7ff');if(P.goat)label('🐐 GOAT 🐐',cx,cy-111-mo,`hsl(${(time*90)%360},90%,82%)`,'bold 15px Almendra,serif');if(P.god){const gg=.8+.2*Math.sin(time*2.5);label('☀ '+tr('Dievas','God')+' ☀',cx,cy-96-mo,`rgba(255,${Math.round(220+30*gg)},${Math.round(120*gg)},1)`,'bold 14px Almendra,serif');}else if(P.superLegend){label('✦ '+tr('Super legenda','Super Legend')+(P.ng?' · NG+':'')+' ✦',cx,cy-96-mo,`hsl(${(time*80)%360},90%,75%)`,'bold 13px Almendra,serif');}else if(P.legend){const gl=.75+.25*Math.sin(time*3);label('★ '+tr('Legenda','Legend')+' ★',cx,cy-96-mo,`rgba(255,216,106,${gl})`,'bold 12px Almendra,serif');}if(P.say)drawSay(Object.assign(P.say.__n||(P.say.__n={shop:'player'}),{say:P.say}),cx,cy+18);if(P.say&&P.say.t>3.5)P.say=null;}
 
@@ -4903,7 +4920,29 @@ NPCS.push({name:['Įgūdžių meistras Vytautas','Vytautas the Skill Master'],ro
 const STATUE={name:['Legendų statula','Statue of Legends'],role:['Pažvelk į didvyrius','Behold the heroes'],x:10.1,y:17.4,shop:'legend',statue:true,big:true};NPCS.push(STATUE);
 const pnorm=()=>P?String(P.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim():'';const GIFT_HORSE={gotpilk:1,orochimaru:1};const isGiftHorse=()=>!!GIFT_HORSE[pnorm()];
 const dragonName=nm=>String(nm||'').split(' \u00b7 ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()==='alexito';
-const isHorseOwner=()=>!!P&&(pnorm()==='anzelika'||pnorm()==='alexito'||isGiftHorse());
+const isHorseOwner=()=>!!P&&(pnorm()==='anzelika'||pnorm()==='alexito'||isGiftHorse()||hasPrem('mount_perkuno'));
+/* ===== Premium shop (mokamas turinys, perkamas per Stripe, atrakinama kodu) ===== */
+const PREMIUM={
+  mount_perkuno:{name:tr('Perk\u016bno \u017eirgas','Thunder Horse'),desc:tr('\u017daibais \u0161vytintis juodas \u017eirgas.','A black horse crackling with lightning.'),price:'\u20ac2.99',type:'mount',ico:'\u26a1\ud83d\udc0e'},
+  skin_auksinis:{name:tr('Auksinis Riteris','Golden Knight'),desc:tr('Auksinis riterio \u0161arvo skin\'as.','A golden armor skin for the Knight.'),price:'\u20ac1.99',type:'skin',cls:'knight',ico:'\u2728\u2694\ufe0f'},
+  skin_sesio:{name:tr('\u0160e\u0161\u0117lio \u017dynys','Shadow Mage'),desc:tr('Tamsus, purpurinis mago apdaro skin\'as.','A dark purple robe skin for the Wizard.'),price:'\u20ac1.99',type:'skin',cls:'wizard',ico:'\ud83d\udd2e\ud83d\udda4'}
+};
+function hasPrem(id){return !!(P&&P.premiumItems&&P.premiumItems.indexOf(id)>=0);}
+function grantPrem(id){if(!P||!PREMIUM[id])return;if(!P.premiumItems)P.premiumItems=[];if(P.premiumItems.indexOf(id)<0)P.premiumItems.push(id);save();}
+async function redeemPremCode(code){code=(code||'').trim().toUpperCase();if(!code)return;const el=$i('premMsg');if(el)el.textContent=tr('Tikrinama\u2026','Checking\u2026');
+  try{const r=await fetch(window.REDEEM_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const j=await r.json();
+    if(j&&j.ok&&j.itemId){grantPrem(j.itemId);sfx('levelup');if(el)el.textContent='\u2705 '+tr('Atrakinta: ','Unlocked: ')+(PREMIUM[j.itemId]?tx(PREMIUM[j.itemId].name):j.itemId);openPremiumShop();}
+    else{if(el)el.textContent='\u274c '+tr('Kodas negalioja arba jau panaudotas.','Code is invalid or already used.');}
+  }catch(e){if(el)el.textContent='\u274c '+tr('Nepavyko susisiekti su serveriu. Bandykite v\u0117liau.','Could not reach the server. Try again later.');}}
+function openPremiumShop(){shopOpen={shop:'premium',name:[tr('\ud83d\udc8e Parduotuv\u0117','\ud83d\udc8e Premium Shop'),'']};
+  const row=(id)=>{const it=PREMIUM[id],own=hasPrem(id);return `<div class="shoprow"><span class="sico" style="font-size:22px">${it.ico}</span><span class="n">${tx(it.name)}<br><span class="sub2">${tx(it.desc)}</span></span>${own?`<b style="color:#9cff9c">${tr('Turima','Owned')}</b>`:`<button class="sbtn" data-prembuy="${id}">${it.price}</button>`}</div>`;};
+  let h=`<h2>\ud83d\udc8e ${tr('Parduotuv\u0117','Premium Shop')} <button class="x" data-close="panelShop">\u00d7</button></h2>
+  <div class="sub2" style="margin-bottom:8px">${tr('Kosmetinis turinys \u2013 nepaveikia \u017eaidimo balanso. Paspaudus \u201ePirkti\u201c atsidarys Stripe apmok\u0117jimo puslapis; po apmok\u0117jimo gausite kod\u0105, kur\u012f \u012fveskite \u017eemiau.','Cosmetic content only \u2013 does not affect game balance. Clicking \u201cBuy\u201d opens a Stripe payment page; after payment you will get a code to enter below.')}</div>
+  ${Object.keys(PREMIUM).map(row).join('')}
+  <h3>\ud83d\udd11 ${tr('Turite kod\u0105?','Have a code?')}</h3>
+  <div class="row"><input id="premCodeInp" type="text" placeholder="${tr('\u012eveskite kod\u0105','Enter code')}" style="flex:1;padding:6px;border-radius:6px;border:1px solid var(--line);background:#0a0806;color:#e9dfc8;text-transform:uppercase"><button class="sbtn" id="premRedeemBtn">${tr('Atrakinti','Redeem')}</button></div>
+  <div id="premMsg" class="sub2" style="margin-top:4px"></div>`;
+  pShop.innerHTML=h;pShop.classList.remove('hidden');}
 const uniName=nm=>String(nm||'').split(' · ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()==='anzelika';
 const isZyle=()=>!!P&&String(P.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()==='zyle';
 const TATTOO=(()=>{const h=findSpot(25,21,(x,y)=>inTown(x,y)&&!onTrail(x,y)&&!NPCS.some(n=>dist(n.x,n.y,x+.5,y+.5)<2));return{name:['Tatuiruotojas Rokas','Rokas the Tattooist'],role:['Tatuiruotės','Tattoos'],x:h.x,y:h.y,shop:'tattoo',face:1,priv:()=>isZyle()};})();NPCS.push(TATTOO);
@@ -4957,6 +4996,7 @@ function drawDragonBody(walking,ph){const st=walking?Math.sin(ph):0,w=['#5a5e68'
   ctx.strokeStyle='#17181c';ctx.lineWidth=.8;line(21,-22.5,24.5,-20.5);ctx.restore();}
 setInterval(()=>{const b=$i('bHorse');if(b)b.classList.toggle('hidden',!(isHorseOwner()&&P&&P.horse));},1000);
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#bHorse')&&P)mountHorse(!P.mounted);});
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#bPrem')&&P)openPremiumShop();});
 addEventListener('keydown',e=>{if(!P||(e.target&&e.target.tagName==='INPUT'))return;if((e.key==='j'||e.key==='J')&&isHorseOwner()&&P.horse)mountHorse(!P.mounted);});
 NPCS.push({name:['Vėlių sargas Ramojus','Ramojus, Keeper of Souls'],role:['Užduotys','Quests'],x:AN_ENT.x+2.6,y:AN_ENT.y-1.4,shop:'quest',an:true});
 NPCS.push({name:['Karžygio vėlė Vytis','Vytis, Spirit of a Warrior'],role:['Sunkios užduotys','Hard quests'],x:AN_ENT.x-1.4,y:AN_ENT.y+2.6,shop:'captain',an:true});
@@ -5739,6 +5779,8 @@ pShop.addEventListener('click',e=>{const id=e.target.id;if(id==='sellBtn'){sellM
   if(P.gold<cost){log(tr('Neužtenka aukso.','Not enough gold.'),'#ff7070');return;}
   if(isPot(it))P[it.kind]+=n;else if(isScroll(it)&&invRoom(it.kind)){invPut(Object.assign({},it,{id:ITEMID++,n:Math.max(1,n|0)}));}else{const s=P.inv.indexOf(null);if(s<0){log(tr('Inventorius pilnas!','Inventory is full!'),'#ff7070');banner(tr('Inventorius pilnas!','Inventory is full!'),tr('Atlaisvinkite vietos kuprinėje (I) ir bandykite dar kartą','Free up space in your backpack (I) and try again'),'#ff8a7a');return;}const ni=Object.assign({},it,{id:ITEMID++});if(ni.kind==='ring')ni.stat=MAIN_STAT[P.cls]||'vit';P.inv[s]=ni;}
   sfx('coin');P.gold-=cost;log(tr('Nupirkta: ','Bought: ')+itemName(it)+(n>1?' ×'+n:''),'#ffd84a');refreshInv();save();});
+pShop.addEventListener('click',e=>{const pb=e.target.closest('[data-prembuy]');if(pb){const url=window.PREM_LINKS&&window.PREM_LINKS[pb.dataset.prembuy];if(url)window.open(url,'_blank','noopener');return;}
+  if(e.target&&e.target.id==='premRedeemBtn'){const inp=$i('premCodeInp');redeemPremCode(inp?inp.value:'');return;}});
 pShop.addEventListener('mousemove',e=>{const pc=e.target.closest('[data-craft]');if(pc){const it=tpl(pc.dataset.slot,RECIPES[+pc.dataset.craft].tier);showTip(itemTip(it)+`<div style="color:#d8b07a">${tr('Meistro darbas: +1–2, 25% puikus','Master work: +1–2, 25% excellent')}</div>`,e);return;}const r=e.target.closest('[data-si]');if(!r){hideTip();return;}showTip(itemTip(shopList[+r.dataset.si],true),e);});
 pShop.addEventListener('mouseleave',hideTip);
 
@@ -5837,7 +5879,8 @@ function renderSnd(){const el=$i('panelSnd');const sl=(k,lbl)=>`<div class="row"
   <div class="row"><div class="opts"><button class="sbtn" data-xfer="1">📲 ${tr('Perkelti veikėją į kitą įrenginį','Transfer character to another device')}</button></div></div>
   <h3>📜 ${tr('Kita','Other')}</h3>
   <div class="row"><div class="opts"><button class="sbtn" data-hb="bHelp">❓ ${tr('Pagalba ir valdymas','Help & controls')}</button><button class="sbtn" data-hb="bDiscord">💬 Discord</button>${FB_URL?`<button class="sbtn" data-hb="bFacebook"><b>f</b> Facebook</button>`:''}</div></div>
-  <div class="hint" style="font-size:12px">${tr('Klavišai: M – garsas, H – pagalba.','Keys: M – sound, H – help.')}</div>`;}
+  <div class="hint" style="font-size:12px">${tr('Klavišai: M – garsas, H – pagalba.','Keys: M – sound, H – help.')}</div>
+  <div class="hint" style="font-size:11px;margin-top:8px;opacity:.75"><a href="about.html" target="_blank" rel="noopener" style="color:#c9a45c">${tr('Apie','About')}</a> · <a href="privacy.html" target="_blank" rel="noopener" style="color:#c9a45c">Privacy Policy</a> · <a href="terms.html" target="_blank" rel="noopener" style="color:#c9a45c">Terms</a></div>`;}
 $i('panelSnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let re=false;
   if(b.dataset.br!==undefined){BRIGHT=BRIGHT_LV[+b.dataset.br];try{localStorage.setItem('sz_bright',String(BRIGHT));}catch(x){}applyBright();re=true;}
   else if(b.dataset.gfx!==undefined){setGfx(b.dataset.gfx);re=true;}
