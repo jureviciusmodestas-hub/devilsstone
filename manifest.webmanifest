@@ -3,7 +3,7 @@
   "short_name": "Velnio Akmuo",
   "description": "Izometrinis RPG pagal lietuvių sakmes – žaisk vienas arba su draugais.",
   "lang": "lt",
-  "start_url": "./",
+  "start_url": "./game.html",
   "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
