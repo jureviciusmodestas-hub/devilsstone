@@ -1554,7 +1554,12 @@ const MAG_R=3.2;
 function magOK(g){const it=g.item;if(!it||!it.kind)return false;if(CMP_KINDS.includes(it.kind)||it.goat||it.unique)return false;if(it.kind==='qitem'){const q=SIDEQ[it.q];if(g.perm&&q&&(q.hidden||q.axe))return false;}return true;}
 function magnetTick(dt){if(!P||P.dead||P.sit)return;const now=time;for(let i=ground.length-1;i>=0;i--){const g=ground[i];if(!g||(g.noMag&&g.noMag>now)||!magOK(g))continue;const d=dist(g.x,g.y,P.x,P.y);if(d>MAG_R)continue;
   if(d<.45){pickup(g);if(ground.includes(g))g.noMag=now+6;continue;}const sp=Math.min(d,(3+(MAG_R-d)*4)*dt);g.x+=(P.x-g.x)/d*sp;g.y+=(P.y-g.y)/d*sp;g.mag=1;}}
-function pickup(g){const it=g.item;if(it.introWeapon){P.eq.weapon=it;delete it.introWeapon;S=stats();sfx('pickup');banner(tr('Pasiėmei ginklą','You picked up your weapon'),tr('Dabar gali gintis','Now you can defend yourself'),'#e8dcc0');log(tr('Pasiėmei savo ginklą nuo žemės.','You picked your weapon up off the ground.'),'#c9a45c');ground.splice(ground.indexOf(g),1);refreshInv&&refreshInv();try{refreshQuest();}catch(e){}save();return;}if(it.goat&&P&&!P.goat){P.goat=1;if(!P.legend)P.legend=Date.now();if(!P.superLegend)P.superLegend=Date.now();setTimeout(()=>{LEG_T=0;netPostLegend();},1500);sfx('levelup');if(!P.ng&&ngCan())setTimeout(ngOffer,7000);setTimeout(()=>banner('🐐 GOAT 🐐',tr('Nuo šiol visi matys tavo titulą GOAT','From now on everyone will see your GOAT title'),'#ffffff'),1200);}
+function pickup(g){const it=g.item;if(it.introWeapon){delete it.introWeapon;let si=P.inv.indexOf(null);if(si<0)si=0;P.inv[si]=it;sfx('pickup');
+    banner(tr('Pasiėmei ginklą','You picked up your weapon'),tr('Užsidėk jį inventoriuje','Equip it in your inventory'),'#e8dcc0');
+    log(tr('Pasiėmei savo ginklą nuo žemės.','You picked your weapon up off the ground.'),'#c9a45c');
+    ground.splice(ground.indexOf(g),1);try{refreshQuest();}catch(e){}save();
+    pInv.classList.remove('hidden');refreshUI();TUT_SLOT=si;showTutArrow();
+    return;}if(it.goat&&P&&!P.goat){P.goat=1;if(!P.legend)P.legend=Date.now();if(!P.superLegend)P.superLegend=Date.now();setTimeout(()=>{LEG_T=0;netPostLegend();},1500);sfx('levelup');if(!P.ng&&ngCan())setTimeout(ngOffer,7000);setTimeout(()=>banner('🐐 GOAT 🐐',tr('Nuo šiol visi matys tavo titulą GOAT','From now on everyone will see your GOAT title'),'#ffffff'),1200);}
   sfx(it.kind==='gold'?'coin':'pickup');
   if(it.kind==='sbook'){P.books=(P.books|0)+1;sfx('quest');const n=P.books;banner('📕 '+tr('Slaptoji knyga','Secret Book')+` ${Math.min(n,BOOK_N)}/${BOOK_N}`,n>=BOOK_N?tr('Surinkai visas! Nunešk jas burtininkui Vaidotui kaime.','You have them all! Take them to Vaidotas the Wizard in the village.'):tr(`Surink ${BOOK_N} ir nunešk burtininkui Vaidotui kaime (violetinis bokštas) – jis nukals galingą daiktą.`,`Collect ${BOOK_N} and take them to Vaidotas the Wizard in the village (purple tower) – he will forge a mighty item.`),'#ff6ad5');
     log('📕 '+tr('Radote slaptąją knygą','You found a Secret Book')+` (${n}/${BOOK_N})`+(n<BOOK_N?' – '+tr(`surinkę ${BOOK_N} nuneškite jas burtininkui Vaidotui kaime. Kai knygų bus pakankamai, virš jo užsidegs klaustukas.`,`once you have ${BOOK_N}, take them to Vaidotas the Wizard in the village. When you have enough, a question mark will light up above him.`):''),'#ff6ad5');ground.splice(ground.indexOf(g),1);refreshQuest();save();return;}
@@ -5579,7 +5584,7 @@ function equipFromInv(i){const it=P.inv[i];if(it&&it.kind==='tmap'){readMap(i);r
   if(it.kind==='weapon'&&it.cls!==P.cls){log(tr('Šis ginklas skirtas klasei: ','This weapon is for: ')+tx(CLASSES[it.cls].name),'#ff7070');return;}
   if(P.lvl<reqLvl(it)){log(tr('Reikalingas lygis: ','Required level: ')+reqLvl(it),'#ff7070');return;}
   let sl=it.kind;if(it.kind==='ring')sl=!P.eq.ring1?'ring1':!P.eq.ring2?'ring2':'ring1';
-  const old=P.eq[sl];P.eq[sl]=it;P.inv[i]=old;S=stats();refreshUI();}
+  const old=P.eq[sl];P.eq[sl]=it;P.inv[i]=old;S=stats();if(TUT_SLOT===i&&sl==='weapon'){hideTutArrow();try{refreshQuest();}catch(e){}}refreshUI();}
 function unequip(k){const it=P.eq[k];if(!it)return;const s=P.inv.indexOf(null);if(s<0){log(tr('Inventorius pilnas!','Inventory is full!'),'#ff7070');banner(tr('Inventorius pilnas!','Inventory is full!'),tr('Atlaisvinkite vietos kuprinėje (I) ir bandykite dar kartą','Free up space in your backpack (I) and try again'),'#ff8a7a');return;}P.inv[s]=it;P.eq[k]=null;S=stats();refreshUI();}
 let pending=null;
 const GEM_INFO={ice:{c:'#8ad8ff',n:['Ledas','Ice'],d:n=>tr(`lėtina priešą ${(.4+.2*n).toFixed(1)} s (judėjimas ir smūgiai −40%)`,`slows the enemy for ${(.4+.2*n).toFixed(1)} s (movement and attacks −40%)`)},fire:{c:'#ff8a3a',n:['Ugnis','Fire'],d:n=>tr(`degina: +${4*n}% smūgio žalos per sekundę, 3 s`,`burns: +${4*n}% of hit damage per second for 3 s`)},shock:{c:'#ffe25a',n:['Žaibas','Lightning'],d:n=>tr(`${10*n}% žalos peršoka ant artimiausio kito priešo`,`${10*n}% of damage jumps to the nearest other enemy`)}};
@@ -5625,6 +5630,19 @@ function doEnchant(si,ref,ch,bl){const it=getRef(ref);if(!it||!P.inv[si])return;
 $i('cfYes').onclick=()=>{$i('confirm').classList.add('hidden');if(pending){const fn=pending;pending=null;fn();}};
 $i('cfNo').onclick=()=>{$i('confirm').classList.add('hidden');pending=null;};
 let INVM=null;
+let TUT_SLOT=null,TUT_EL=null,TUT_IV=null;
+function showTutArrow(){if(TUT_SLOT===null)return;
+  if(!TUT_EL){TUT_EL=document.createElement('div');TUT_EL.style.cssText='position:fixed;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;transition:left .15s,top .15s;';
+    TUT_EL.innerHTML=`<div style="background:#2a1f12;border:2px solid #ffcf6a;color:#ffe8b0;font-weight:bold;font-size:14px;padding:5px 12px;border-radius:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5);margin-bottom:2px">${tx(tr('Užsidėk ginklą','Equip your weapon'))}</div><div id="tutArrowIcon" style="font-size:30px;color:#ffcf6a;text-shadow:0 2px 4px rgba(0,0,0,.6);animation:tutBounce 1s infinite">⬇</div>`;
+    document.body.appendChild(TUT_EL);
+    if(!$i('tutArrowStyle')){const st=document.createElement('style');st.id='tutArrowStyle';st.textContent='@keyframes tutBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}';document.head.appendChild(st);}}
+  TUT_EL.style.display='';if(TUT_IV)clearInterval(TUT_IV);TUT_IV=setInterval(positionTutArrow,120);positionTutArrow();}
+function positionTutArrow(){if(TUT_SLOT===null||!TUT_EL)return;
+  if(!P||pInv.classList.contains('hidden')||!P.eq||!P.inv){TUT_EL.style.display='none';return;}
+  const cell=pInv.querySelector(`[data-inv="${TUT_SLOT}"]`);if(!cell){TUT_EL.style.display='none';return;}
+  TUT_EL.style.display='flex';const r=cell.getBoundingClientRect();
+  TUT_EL.style.left=(r.left+r.width/2)+'px';TUT_EL.style.top=(r.top-56)+'px';TUT_EL.style.transform='translateX(-50%)';}
+function hideTutArrow(){TUT_SLOT=null;if(TUT_IV){clearInterval(TUT_IV);TUT_IV=null;}if(TUT_EL)TUT_EL.remove();TUT_EL=null;}
 pInv.addEventListener('click',e=>{const c=e.target&&e.target.closest&&e.target.closest('[data-mb]');if(!c||!P)return;e.stopPropagation();e.preventDefault();mbClick(+c.dataset.mb,e);},true);
 function mbClick(j,e){if(!P)return;hideTip();const B=MBAG(),it=B[j];if(!it)return;
   if(INVM&&!inTown(P.x,P.y)){if(INVM==='drop'){B.splice(j,1);ground.push({id:ITEMID++,item:{kind:'mat',mat:it.mat,amount:it.n},x:P.x+(rnd()-.5)*.6,y:P.y+.5,t:0,apT:time+3});log(tr('Išmesta: ','Dropped: ')+itemName(it)+' ×'+it.n,'#cdbb95');sfx('pickup');refreshInv();save();}
