@@ -706,6 +706,11 @@ const PZ_Z={name:['Kraujo laukai','Blood Fields'],pvp:true};
 const LRX=206,LRY=304,LRS=26,LR_ENT={x:LRX+13,y:LRY+21.5},LR_TOP={x:LRX+13,y:LRY+5.5};
 const inLR=(x,y)=>x>=LRX&&x<LRX+LRS&&y>=LRY&&y<LRY+LRS;const inLRP=()=>!!(P&&inLR(P.x,P.y));
 const LR_Z={name:['Legendų menė','Hall of Legends']};
+const CELLX=20,CELLY=480,CELLS=9;
+const inCELL=(x,y)=>x>=CELLX&&x<CELLX+CELLS&&y>=CELLY&&y<CELLY+CELLS;const inCELLP=()=>!!(P&&inCELL(P.x,P.y));
+const CELL_Z={name:['Tamsus rūsys','Dark Cellar'],safe:true};
+const CELL_START={x:CELLX+CELLS/2,y:CELLY+CELLS-2.7};
+const CELL_GATE={x:CELLX+4,y:CELLY};
 const ZX=448,ZY=8,ZS=184,Z_ENT={x:ZX+12.5,y:ZY+12.5},Z_BOSS={x:ZX+ZS-17.5,y:ZY+ZS-17.5};
 const inZN=(x,y)=>x>=ZX&&x<ZX+ZS&&y>=ZY&&y<ZY+ZS;const inZNP=()=>!!(P&&inZN(P.x,P.y));
 const ZNZONES=[{d:0,name:['Užmaršties kaimelis','Oblivion Village'],safe:true,zn:0},{d:13,name:['Rūko pievos','Misty Meadows'],zn:1},{d:72,name:['Gintarinė giria','Amber Forest'],zn:2},{d:135,name:['Pelenų kalvos','Ashen Hills'],zn:3}];
@@ -717,10 +722,10 @@ const inAN=(x,y)=>x>=ANX&&x<ANX+ANS&&y>=ANY&&y<ANY+ANS;const inANP=()=>!!(P&&inA
 const ANZONES=[{d:0,name:['Pilkieji laukai','Grey Fields'],m:'avele',an:true},{d:38,name:['Kaulų slėnis','Valley of Bones'],m:'akaul',an:true},{d:68,name:['Juodoji giria','Black Forest'],m:'avilk',an:true},{d:96,name:['Milžinų aukštumos','Giant Heights'],m:'agolem',an:true}];
 const AN_LAIR={name:['Slibino guolis',"Dragon's Lair"],an:true,lair:true};
 function anZone(x,y){if(dist(x,y,AN_BOSS.x,AN_BOSS.y)<12)return AN_LAIR;const d=dist(x,y,AN_ENT.x,AN_ENT.y);let z=ANZONES[0];for(const q of ANZONES)if(d>=q.d)z=q;return z;}
-function isSafeZone(x,y){if(inAN(x,y))return dist(x,y,AN_ENT.x,AN_ENT.y)<4;if(inLR(x,y))return true;if(inPZ(x,y))return pzSafe(x,y);return inTown(x,y)||onTrail(x,y)||zoneAt(x,y).m==='spider'||(zoneAt(x,y)===ARENA_Z&&!inArena(x,y));}
+function isSafeZone(x,y){if(inCELL(x,y))return true;if(inAN(x,y))return dist(x,y,AN_ENT.x,AN_ENT.y)<4;if(inLR(x,y))return true;if(inPZ(x,y))return pzSafe(x,y);return inTown(x,y)||onTrail(x,y)||zoneAt(x,y).m==='spider'||(zoneAt(x,y)===ARENA_Z&&!inArena(x,y));}
 function canPvp(a,b){return a.lvl>=PVP_LVL&&b.lvl>=PVP_LVL&&!isSafeZone(a.x,a.y)&&!isSafeZone(b.x,b.y);}
 const ARENA_Z={name:['Arena','Arena']};
-function zoneAt(x,y){if(inZN(x,y))return znZone(x,y);if(inAN(x,y))return anZone(x,y);if(inLR(x,y))return LR_Z;if(inPZ(x,y))return PZ_Z;if(inRealm(x,y))return realmZone(x,y);if(dist(x,y,AC.x,AC.y)<7)return ARENA_Z;if(x>=WORLD){const dg=dunAt(x,y);return dg?dg.zone:THRONE;}if(nearHut(x,y))return HUT_Z;if(inTown(x,y))return ZONES[0];if(onTrail(x,y))return TRAIL;if(dist(x,y,BOSS_POS.x,BOSS_POS.y)<8)return THRONE;const d=dist(x,y,TOWN.x,TOWN.y);let z=ZONES[1];for(const q of ZONES)if(q.m&&d>=q.d)z=q;return z;}
+function zoneAt(x,y){if(inCELL(x,y))return CELL_Z;if(inZN(x,y))return znZone(x,y);if(inAN(x,y))return anZone(x,y);if(inLR(x,y))return LR_Z;if(inPZ(x,y))return PZ_Z;if(inRealm(x,y))return realmZone(x,y);if(dist(x,y,AC.x,AC.y)<7)return ARENA_Z;if(x>=WORLD){const dg=dunAt(x,y);return dg?dg.zone:THRONE;}if(nearHut(x,y))return HUT_Z;if(inTown(x,y))return ZONES[0];if(onTrail(x,y))return TRAIL;if(dist(x,y,BOSS_POS.x,BOSS_POS.y)<8)return THRONE;const d=dist(x,y,TOWN.x,TOWN.y);let z=ZONES[1];for(const q of ZONES)if(q.m&&d>=q.d)z=q;return z;}
 // kaimelio pastatai
 const BUILDINGS=[
   {x:27,y:7,w:3,d:2,h:52,roof:'#6e665c',roofD:'#4a443c',v2:true,chim:true,log:true,lt:1,shut:'#2e5a8a'},
@@ -1103,6 +1108,12 @@ const inDun=()=>!!(P&&P.x>=WORLD&&!inAN(P.x,P.y)&&!inZN(P.x,P.y));
   for(let y=LRY+4;y<LRY+LRS-3;y+=4)for(const x of[cx-6,cx+6]){objs[I(x,y)]=O_AWALL;objs[I(x,y-1)]=O_TORCH;}
   for(const[x,y]of[[LRX+3,LRY+3],[LRX+LRS-4,LRY+3],[LRX+3,LRY+LRS-4],[LRX+LRS-4,LRY+LRS-4]])objs[I(x,y)]=O_TORCH;
   objs[I(cx,LRY+LRS-2)]=0;})();
+(function genCELL(){
+  for(let y=CELLY;y<CELLY+CELLS;y++)for(let x=CELLX;x<CELLX+CELLS;x++){const i=I(x,y);const edge=x===CELLX||y===CELLY||x===CELLX+CELLS-1||y===CELLY+CELLS-1;
+    tiles[i]=T_DFLOOR;TCOL[i]=edge?'hsl(225,10%,16%)':`hsl(225,9%,${22+((x+y)%2)*4}%)`;objs[i]=edge?O_WALL:0;}
+  objs[I(CELL_GATE.x,CELL_GATE.y)]=0;objs[I(CELL_GATE.x-2,CELL_GATE.y+1)]=O_TORCH;objs[I(CELL_GATE.x+2,CELL_GATE.y+1)]=O_TORCH;
+  objs[I(CELLX+2,CELLY+6)]=O_ROCK;objs[I(CELLX+6,CELLY+3)]=O_ROCK;
+})();
 (function genAN(){const R=mulberry32(9090);
   for(let y=ANY;y<ANY+ANS;y++)for(let x=ANX;x<ANX+ANS;x++){const i=I(x,y);objs[i]=0;const edge=x<ANX+1||y<ANY+1||x>ANX+ANS-2||y>ANY+ANS-2;tiles[i]=edge?T_VOID:T_GRASS;const h=R();
     const far=clamp(dist(x,y,AN_ENT.x,AN_ENT.y)/130,0,1);TCOL[i]=`hsl(${215-far*25},${12+h*8}%,${26+h*6-far*6}%)`;
@@ -1243,10 +1254,16 @@ function enterDungeon(dg){setTimeout(adBreak,50);sfx('portal');P.x=dg.start.x;P.
   banner(tx(dg.name),tr('Rekomenduojamas lygis ','Recommended level ')+dg.lvl,'#c48cff');log(tr('Įėjote į požemį: ','Entered dungeon: ')+tx(dg.name),'#c48cff');lastZone=tx(dg.name);}
 function exitDungeon(dg){sfx('portal');P.x=dg.exit.x;P.y=dg.exit.y;P.path=[];P.target=null;P.tpCd=1.5;effects.push({type:'buff',x:P.x,y:P.y,t:0,dur:.9,col:'#a46cf0'});}
 function updateDungeons(dt){if(P.dead)return;if(P.tpCd>0){P.tpCd-=dt;return;}
+  if(inCELL(P.x,P.y)&&dist(P.x,P.y,CELL_GATE.x+.5,CELL_GATE.y+.5)<1.1){sfx('portal');P.tpCd=1.5;P.path=[];P.target=null;effects.push({type:'buff',x:P.x,y:P.y,t:0,dur:.9,col:'#a46cf0'});
+    P.x=TRAIL_START.x;P.y=TRAIL_START.y;
+    banner(tr('Sveikas, ','Welcome, ')+P.name,tr('Senasis takelis · eikite į šiaurę, į Aušros kaimelį','The Old Trail · head north to Dawn Village'));
+    log(tr('Prasiveržei pro sulūžusias grotas ir akimirksniu atsidūrei lauke! Prie takelio stovi senis su žibintu – spustelėkite ant jo ir pasikalbėkite (jei išdrįsite). Takelis veda į Aušros kaimelį.','You burst through the broken bars and instantly find yourself outside! An old man with a lantern stands by the trail – click him to talk (if you dare). The trail leads to Dawn Village.'),'#c9a45c');
+    return;}
   for(const dg of DUNGEONS){if(!inDun()&&(dist(P.x,P.y,dg.ent.x,dg.ent.y)<1.25||dist(P.x,P.y,dg.cave.x+.5,dg.cave.y+.5)<1.3)){if(dg.raid&&partySize()<3){P.tpCd=2;P.x=dg.exit.x;P.y=dg.exit.y;P.path=[];banner('🔥 '+tx(dg.name),tr('Įeiti gali tik 3 žaidėjų grupė','Only a party of 3 players may enter'),'#ff8a5a');log(tr('Baubo urvas: įeiti gali tik 3 žaidėjų grupė. Sukurkite grupę ir ateikite kartu.',"Baubas' Lair: only a party of 3 players may enter. Form a party and come together."),'#ff8a5a');sfx('enchant_fail');return;}enterDungeon(dg);return;}if(inDun()&&dunAt(P.x,P.y)===dg&&dist(P.x,P.y,dg.portal.x,dg.portal.y)<.7){exitDungeon(dg);return;}
     if(dg.bexit&&dg.bexitM&&!dg.bexitM.dead)dg.bexit=null;
     if(dg.bexit&&inDun()&&dunAt(P.x,P.y)===dg&&dist(P.x,P.y,dg.bexit.x,dg.bexit.y)<.7){exitDungeon(dg);return;}}}
-function drawDungeonMarks(){for(const dg of DUNGEONS){
+function drawDungeonMarks(){if(inCELLP()){const[sx,sy]=toScreen(CELL_GATE.x+.5,CELL_GATE.y+.5);ctx.save();ctx.globalCompositeOperation='lighter';for(let r=0;r<3;r++){ctx.strokeStyle=`rgba(${140+r*30},${120+r*40},255,${.7-r*.18})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(sx,sy,22-r*6+Math.sin(time*4+r)*2,10-r*3,time*.5*(r%2?1:-1),0,6.283);ctx.stroke();}ctx.restore();addLight(sx,sy,110,.9);label(tr('Sulūžusios grotos','Broken bars'),sx,sy-18,'#c8b8ff');}
+  for(const dg of DUNGEONS){
     if(dg.raid&&!inDun()&&P&&dist(P.x,P.y,dg.ent.x,dg.ent.y)<14){const[sx,sy]=toScreen(dg.cave.x+.5,dg.cave.y+.5);label('⚠ '+tr('Tik 3 žaidėjų grupei','Party of 3 players only'),sx,sy-110,partySize()>=3?'#9cff9c':'#ff8a7a');}
     if(inDun()&&dunAt(P.x,P.y)===dg){const[sx,sy]=toScreen(dg.portal.x,dg.portal.y);ctx.save();ctx.globalCompositeOperation='lighter';for(let r=0;r<3;r++){ctx.strokeStyle=`rgba(${140+r*30},${120+r*40},255,${.7-r*.18})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(sx,sy,22-r*6+Math.sin(time*4+r)*2,10-r*3,time*.5*(r%2?1:-1),0,6.283);ctx.stroke();}ctx.restore();
       addLight(sx,sy,110,.9);label(tr('Išėjimas','Exit'),sx,sy-18,'#c8b8ff');
@@ -6288,11 +6305,11 @@ function applyWorldState(){const now=Date.now(),W=eliteWin(),ek=P.ek&&P.ek.w===W
 function autoFs(){try{if(TOUCH||window.self===window.top||!fsCan()||fsEl())return;if(localStorage.getItem('sz_fsauto')==='0')return;const d=document.documentElement,r=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
 function startGame(p){autoFs();try{document.body.classList.toggle('tmid',tLay()==='mid');tLayAsk();}catch(e){}try{if(!localStorage.getItem('sz_xfertip')){localStorage.setItem('sz_xfertip','1');setTimeout(()=>{try{log(tr('📲 Naujiena: dabar galite perkelti savo veikėją į kitą įrenginį (telefoną ar kompiuterį)! ⚙️ Nustatymai → „Perkelti veikėją“.','📲 New: you can now transfer your character to another device (phone or PC)! ⚙️ Settings → "Transfer character".'),'#8ac4ff');}catch(e){}},9000);}}catch(e){}try{if(p&&p.slot!=null)localStorage.setItem('sz_last',p.slot);}catch(e){}try{document.activeElement&&document.activeElement.blur();}catch(e){}P=p;if(P.inv)P.inv=P.inv.map(i=>i&&i.kind==='tmap'?null:i);P.tmapId=null;initRuntime();applyWorldState();compactStacks(P.inv);compactStacks(P.bank);if(!P.superLegend&&((P.qdone||[]).includes('q17')||(P.stats&&P.stats.kills&&P.stats.kills.slibinas>0)))P.superLegend=Date.now();if(!P.legend&&((P.qdone||[]).includes('q12')||(P.stats&&P.stats.kills&&P.stats.kills.velnias>0)))P.legend=Date.now();P.godFix=1;if(String(P.name||'').toLowerCase().trim()==='orochimaru'&&!noLegend()){P.ng=1;P.goat=1;if(!P.god)P.god=Date.now();}if(String(P.name||'').toLowerCase().trim()==='orochimaru'&&!P.godBack&&!noLegend()){P.godBack=1;P.goat=1;if(!P.legend)P.legend=Date.now();if(!P.superLegend)P.superLegend=Date.now();if(!P.god)P.god=Date.now();LEG_T=0;setTimeout(()=>{try{save();askConfirm('☀ '+tr('Dievo titulas grąžintas','God title restored'),tr('<b>Orochimaru</b>, tu įveikei Praamžių, tapai 🐐 GOAT, o po to New Game+ režimu vėl perėjai visą žaidimą. Tavo <b>☀ Dievo titulas su sparnais</b> buvo atimtas per klaidą – grąžiname jį visam laikui. Atsiprašome!<br><br><i>Ačiū, kad žaidi ir padedi tobulinti žaidimą! – Dziumbras</i>','<b>Orochimaru</b>, you defeated Praamžius, became 🐐 GOAT and then beat the whole game again in New Game+. Your <b>☀ God title with wings</b> was removed by mistake – it is restored for good. Sorry!<br><br><i>Thanks for playing and helping improve the game! – Dziumbras</i>'),tr('Ačiū!','Thanks!'),()=>{});const no=$i('cfNo');if(no)no.style.display='none';}catch(e){}},1800);}if(P.bgMsg){P.bgMsg=0;setTimeout(()=>{try{save();askConfirm('🎁 '+tr('Atsiprašome ir dovana!','Sorry, and a gift!'),tr(`Sveikas, <b>${P.name}</b>! Atsiprašome, kad dėl naršyklės klaidos tau neišsisaugodavo pažanga – tai jau ištaisyta.<br><br>Kaip atsiprašymą gauni:<br>🎚️ <b>35 lygį</b> – visus statų ir talentų taškus gali paskirstyti <b>pats iš naujo</b> (langai „C" ir talentai).<br>⚔️ <b>Geroką ginklą</b>, jau užsidėtą.<br>💰 <b>100,000 aukso</b>.<br><br><i>Ačiū už kantrybę! – Dziumbras</i>`,`Hi, <b>${P.name}</b>! Sorry that a browser bug kept your progress from saving – that's fixed now.<br><br>As an apology you get:<br>🎚️ <b>Level 35</b> – you can redistribute all stat and talent points <b>yourself</b> (the "C" window and talents).<br>⚔️ A <b>good weapon</b>, already equipped.<br>💰 <b>100,000 gold</b>.<br><br><i>Thanks for your patience! – Dziumbras</i>`),tr('Ačiū!','Thanks!'),()=>{});const no=$i('cfNo');if(no)no.style.display='none';}catch(e){}},1600);}
 if(noLegend()){P.legend=0;P.superLegend=0;P.god=0;P.ng=0;P.lgPost2=1;P.slPost2=1;}$i('menu').classList.add('hidden');$i('chat').classList.remove('hidden');$i('hud').classList.remove('hidden');$i('miniwrap').classList.remove('hidden');
-  if(P.isNew){P.x=TRAIL_START.x;P.y=TRAIL_START.y;}
+  if(P.isNew){P.x=CELL_START.x;P.y=CELL_START.y;}
   else if(typeof P.px==='number'&&typeof P.py==='number'&&walkable(P.px,P.py)&&!inArena(P.px,P.py)&&(P.px<WORLD||dunAt(P.px,P.py))){P.x=P.px;P.y=P.py;}
   ensureGather();renderSkillBar();boarBtn();setTimeout(personalGift,2500);lastZone=tx(zoneAt(P.x,P.y).name);setTimeout(adBreak,300);netStart();NET.last='';netPostLegend();legendList(placeLegendStatues);if(NET.on)$i('chat').classList.remove('hidden');
-  if(P.isNew){banner(tr('Sveikas, ','Welcome, ')+P.name,tr('Senasis takelis · eikite į šiaurę, į Aušros kaimelį','The Old Trail · head north to Dawn Village'));
-    log(tr('Ilga kelionė baigiasi. Prie takelio stovi senis su žibintu – spustelėkite ant jo ir pasikalbėkite (jei išdrįsite). Takelis veda į Aušros kaimelį.','Your long journey is nearly over. An old man with a lantern stands by the trail – click him to talk (if you dare). The trail leads to Dawn Village.'),'#c9a45c');}
+  if(P.isNew){banner(tr('Pabudai...','You wake up...'),tr('Tamsus rūsys · rask išėjimą','A dark cellar · find the way out'));
+    log(tr('Atsimerkei šaltame, drėgname rūsyje – nežinia, kaip čia atsidūrei. Prie deglų sienoje matosi sulūžusios grotos – eik link jų.','You open your eyes in a cold, damp cellar – you have no idea how you got here. By the torches in the wall you can see broken bars – head towards them.'),'#c9a45c');}
   else{banner(tr('Sveiki atvykę, ','Welcome, ')+P.name,tx(zoneAt(P.x,P.y).name)+tr(' · H – valdymas',' · H – controls'));
   log(tr('Išeikite pro kaimelio vartus ir pradėkite medžioklę. Saugokitės – čia nieko nedovanoja.','Head out through the village gates and start hunting. Beware – nothing here comes for free.'),'#c9a45c');}
   delete P.isNew;setTimeout(()=>{try{showNews();}catch(e){}},1800);if(ngCan()&&!P.ng&&!P.ngSeen2)setTimeout(ngOffer,3500);
