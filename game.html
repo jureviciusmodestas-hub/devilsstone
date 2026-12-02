@@ -1456,6 +1456,24 @@ function loadSlots(){GIFT_Q.length=0;let arr=new Array(MAX_SLOTS).fill(null);try
   for(let i=0;i<arr.length;i++){const d=arr[i];if(!d||GIFT_Q.some(q=>q[0]===i))continue;const good=(d._s?d._s===slotSig(d):true)&&slotOk(d);if(!good){const nm=String(d.name||'?').slice(0,16);if(!BAD_SLOTS.includes(nm))BAD_SLOTS.push(nm);try{localStorage.setItem('sz_bad_'+Date.now()+'_'+i,JSON.stringify(d));}catch(e){}arr[i]=null;}}
   return arr;}
 let SLOTS_DATA=loadSlots();
+/* ---- automatinis veikėjų perkėlimas iš github.io į devilsstone.com (vienkartinis, tylus) ---- */
+async function bulkExportSlots(){try{writeSlots();const codes=[];for(const d of SLOTS_DATA)if(d)codes.push(await xferEncode(d));return codes;}catch(e){return[];}}
+async function bulkImportCodes(codes){let changed=false;for(const code of codes){try{const d=await xferDecode(code);if(!d||typeof d!=='object'||!d.name||!CLASSES[d.cls])continue;if(!(d._s&&d._s===slotSig(d)&&slotOk(d)))continue;const same=SLOTS_DATA.findIndex(x=>x&&x.name&&String(x.name).toLowerCase()===String(d.name).toLowerCase());if(same>=0)continue;const free=SLOTS_DATA.indexOf(null);if(free<0)continue;SLOTS_DATA[free]=d;changed=true;}catch(e){}}if(changed){writeSlots();try{renderSlots();}catch(e){}}return changed;}
+(function(){try{
+  const NEW_HOST='devilsstone.com';
+  const qs0=new URLSearchParams(location.search);
+  const mig=qs0.get('mig');
+  if(mig){
+    (async()=>{try{const codes=JSON.parse(decodeURIComponent(mig));if(Array.isArray(codes)&&codes.length)await bulkImportCodes(codes);}catch(e){}
+      try{const qp=new URLSearchParams(location.search);qp.delete('mig');const rest=qp.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash);}catch(e){}})();
+  }else if(/\.github\.io$/.test(location.hostname)&&!localStorage.getItem('sz_migdone')){
+    (async()=>{try{
+      localStorage.setItem('sz_migdone','1');
+      const hasChar=SLOTS_DATA.some(Boolean);
+      if(hasChar){const codes=await bulkExportSlots();if(codes.length)location.replace('https://'+NEW_HOST+'/game.html?mig='+encodeURIComponent(JSON.stringify(codes)));}
+    }catch(e){}})();
+  }
+}catch(e){}})();
 function writeSlots(){try{for(const d of SLOTS_DATA)if(d)d._s=slotSig(d);const j=JSON.stringify(SLOTS_DATA);localStorage.setItem(SAVE_KEY,j);SZ_STOK=(localStorage.getItem(SAVE_KEY)===j);}catch(e){SZ_STOK=false;}if(SZ_STOK===false)sz_warnNoSave();}
 function sz_testStorage(){try{const k='__sz_t'+Date.now();localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok;}catch(e){return false;}}
 let SZ_STOK=null;
