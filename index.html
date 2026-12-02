@@ -87,6 +87,16 @@
   .supportbox{max-width:620px;margin:30px auto 0;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
   .supportbox p{color:var(--sub);font-size:14px;line-height:1.6;margin:10px 0 18px}
 
+  .bankbox{max-width:460px;margin:0 auto;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-align:left}
+  .bankrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+  .bankrow:last-of-type{border-bottom:0}
+  .bankl{color:var(--sub);font-size:12.5px;min-width:110px}
+  .bankv{font-weight:700;font-size:14.5px}
+  .bankv.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px}
+  .copybtn{margin-left:auto;font-size:11.5px;color:#1a1209;background:linear-gradient(#f0d48a,#c9a45c);border:0;padding:5px 11px;border-radius:14px;cursor:pointer;font-weight:600}
+  .copybtn:hover{filter:brightness(1.06)}
+  .banknote{color:var(--sub);font-size:12px;line-height:1.5;margin:12px 0 0!important;text-align:left}
+
   footer{width:100%;max-width:1200px;padding:50px 16px 36px;text-align:center;font-size:13px;color:#8a7f68}
   footer a{color:#a8977a;margin:0 8px;text-decoration:none}
   footer a:hover{color:var(--gold2)}
@@ -199,7 +209,11 @@
   <div class="lede">Support the game</div>
   <div class="supportbox">
     <p>Velnio Akmuo kuriamas ir prižiūrimas vieno žmogaus — kiekviena parama padeda skirti daugiau laiko naujam turiniui, zonoms ir užduotims. Žaidimas visada liks nemokamas, parama yra visiškai savanoriška.</p>
-    <a class="supportbtn" id="koApi" href="https://ko-fi.com/" target="_blank" rel="noopener">☕ Paremti / Support</a>
+    <div class="bankbox">
+      <div class="bankrow"><span class="bankl">Gavėjas / Recipient</span><span class="bankv" id="bankName">Modestas Jurevičius</span></div>
+      <div class="bankrow"><span class="bankl">IBAN</span><span class="bankv mono" id="bankIban">LT66 7300 0101 3235 6920</span><button class="copybtn" id="bankCopy" type="button">Kopijuoti / Copy</button></div>
+      <p class="banknote">Jei bankas nepriima lietuviškų raidžių, gavėją rašykite kaip <b>Modestas Jurevicius</b>.<br>If your bank rejects Lithuanian letters, enter the recipient as <b>Modestas Jurevicius</b>.</p>
+    </div>
   </div>
 </section>
 
@@ -216,6 +230,24 @@
     location.href='game.html';
   }
   document.getElementById('playBtn').addEventListener('click',startGameFrame);
+  // Banko IBAN kopijavimo mygtukas paramos skiltyje.
+  try{
+    var copyBtn=document.getElementById('bankCopy');
+    if(copyBtn){
+      copyBtn.addEventListener('click',function(){
+        var iban=(document.getElementById('bankIban').textContent||'').replace(/\s+/g,'');
+        var done=function(){var t=copyBtn.textContent;copyBtn.textContent='Nukopijuota! / Copied!';setTimeout(function(){copyBtn.textContent=t;},1800);};
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(iban).then(done).catch(function(){});
+        }else{
+          try{
+            var ta=document.createElement('textarea');ta.value=iban;ta.style.position='fixed';ta.style.opacity='0';
+            document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();
+          }catch(e){}
+        }
+      });
+    }
+  }catch(e){}
   // Jei puslapis atidarytas kaip įdiegta PWA (standalone), šokam tiesiai į žaidimą be reklamų/landing.
   try{
     var standalone=(window.matchMedia&&(window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches))||window.navigator.standalone===true;
