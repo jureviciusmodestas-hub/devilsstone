@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Alegreya:wght@400;500;700&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5478013676406185" crossorigin="anonymous"></script>
+<script src="i18n.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,6 +104,11 @@
   footer .fline{margin-top:8px}
 
   @media(max-width:680px){nav.topnav .links{display:none}}
+
+  .langsw{display:flex;gap:4px;margin-left:10px}
+  .langsw button{border:1px solid var(--gold);background:transparent;color:var(--sub);border-radius:6px;padding:4px 9px;font-family:Almendra,serif;font-weight:800;font-size:12px;cursor:pointer;opacity:.6}
+  .langsw button.on{opacity:1;color:var(--gold2);box-shadow:0 0 8px rgba(240,212,138,.35)}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -111,22 +117,24 @@
   <div class="inner">
     <div class="brand"><img src="icons/icon-192.png" alt=""> Devil's Stone</div>
     <div class="links">
-      <a href="#apie">Apie</a>
-      <a href="#savybes">Savybės</a>
-      <a href="#platformos">Kaip žaisti</a>
-      <a href="#duk">D.U.K.</a>
-      <a href="#paremti">Paremti</a>
-      <a href="about.html">Apie mus</a>
-      <a href="privacy.html">Privatumas</a>
+      <a href="#apie" class="i18n-lt">Apie</a><a href="#apie" class="i18n-en" hidden>About</a>
+      <a href="#savybes" class="i18n-lt">Savybės</a><a href="#savybes" class="i18n-en" hidden>Features</a>
+      <a href="#platformos" class="i18n-lt">Kaip žaisti</a><a href="#platformos" class="i18n-en" hidden>Where to play</a>
+      <a href="#duk" class="i18n-lt">D.U.K.</a><a href="#duk" class="i18n-en" hidden>FAQ</a>
+      <a href="#paremti" class="i18n-lt">Paremti</a><a href="#paremti" class="i18n-en" hidden>Support</a>
+      <a href="about.html" class="i18n-lt">Apie mus</a><a href="about.html" class="i18n-en" hidden>About us</a>
+      <a href="privacy.html" class="i18n-lt">Privatumas</a><a href="privacy.html" class="i18n-en" hidden>Privacy</a>
     </div>
-    <a class="cta" href="#stage">Žaisti dabar</a>
+    <div class="langsw"><button data-lang="lt">LT</button><button data-lang="en">EN</button></div>
+    <a class="cta i18n-lt" href="#stage">Žaisti dabar</a><a class="cta i18n-en" href="#stage" hidden>Play now</a>
   </div>
 </nav>
 
 <header>
   <img class="logo" src="icons/icon-192.png" alt="Devil's Stone logo">
   <h1>Devil's Stone</h1>
-  <div class="sub">Velnio Akmuo · Isometric RPG · Solo or Co-op · Free in your browser</div>
+  <div class="sub i18n-lt">Velnio Akmuo · Izometrinis RPG · Vienas arba kartu · Nemokama naršyklėje</div>
+  <div class="sub i18n-en" hidden>Velnio Akmuo · Isometric RPG · Solo or Co-op · Free in your browser</div>
 </header>
 
 <div class="ad-slot" data-slot="top">Reklama / Advertisement</div>
@@ -135,25 +143,29 @@
   <div class="stage">
     <div class="playbtn-wrap" id="playWrap">
       <div class="playbtn" id="playBtn">▶ Žaisti / Play</div>
-      <div class="hint">Nemokama · Veikia naršyklėje · Be atsisiuntimo</div>
+      <div class="hint i18n-lt">Nemokama · Veikia naršyklėje · Be atsisiuntimo</div>
+      <div class="hint i18n-en" hidden>Free · Plays in your browser · No download</div>
     </div>
   </div>
 </div>
 
 <section class="block" id="apie">
-  <h2>Apie žaidimą</h2>
-  <div class="lede">About the game</div>
-  <div class="body">
+  <h2 class="i18n-lt">Apie žaidimą</h2><h2 class="i18n-en" hidden>About the game</h2>
+  <div class="body i18n-lt">
     <p><b>Velnio Akmuo</b> (angl. <i>Devil's Stone</i>) — nemokamas izometrinis RPG naršyklėje, įkvėptas lietuvių mitologijos. Veiksmas prasideda nedideliame kaime, kuriame veikėją pasitinka senasis Vaidila — nuo čia keliaujama per laukus, požemius ir miškus, pilnus priešų, lobių ir užduočių.</p>
     <p>Žaisti galima vienam arba kartu su draugu tame pačiame bendrame internetiniame pasaulyje — sukurk grupę ir keliaukite kartu, dalindamiesi priešais ir patirtimi. Kelias veda nuo pirmo lygio iki epinių kovų su Velniu, Slibinu Devyngalviu ir, galiausiai, pačiu Praamžiumi.</p>
     <p>Žaidimas nuolat pildomas naujomis zonomis, užduotimis ir savybėmis — tai gyvas, besivystantis projektas, kurį vienas kuria entuziastas ("Dziumbras"), remdamasis žaidėjų atsiliepimais.</p>
   </div>
+  <div class="body i18n-en" hidden>
+    <p><b>Devil's Stone</b> (lit. <i>Velnio Akmuo</i>) is a free isometric RPG in your browser, inspired by Lithuanian mythology. The story begins in a small village, where old Vaidila greets your character — from there you travel through fields, dungeons and forests full of enemies, treasure and quests.</p>
+    <p>Play solo or together with a friend in the same shared online world — form a party and travel together, sharing monsters and experience. The path leads from level one to epic battles against the Devil, the Nine-Headed Dragon and, finally, Praamžius himself.</p>
+    <p>The game is constantly updated with new zones, quests and features — it's a living, evolving project built by one enthusiast ("Dziumbras"), shaped by player feedback.</p>
+  </div>
 </section>
 
 <section class="block" id="savybes">
-  <h2>Savybės</h2>
-  <div class="lede">Features</div>
-  <div class="grid">
+  <h2 class="i18n-lt">Savybės</h2><h2 class="i18n-en" hidden>Features</h2>
+  <div class="grid i18n-lt">
     <div class="card"><div class="ic">🗺️</div><h3>Platus pasaulis</h3><p>Kaimas, požemiai, laukai ir miškai, pilni priešų, paslapčių ir užduočių laukia ištyrinėti.</p></div>
     <div class="card"><div class="ic">👥</div><h3>Solo arba Co-op</h3><p>Pakviesk draugą į grupę ir žaiskite kartu tame pačiame internetiniame pasaulyje.</p></div>
     <div class="card"><div class="ic">📜</div><h3>40+ užduočių</h3><p>Seniūno ir kapitono užduotys lydi nuo pirmo iki aukščiausių lygių.</p></div>
@@ -163,12 +175,21 @@
     <div class="card"><div class="ic">📲</div><h3>Žaisk bet kur</h3><p>Naršyklėje, telefone kaip įdiegta programėlė — veikėją gali laisvai persikelti tarp įrenginių.</p></div>
     <div class="card"><div class="ic">🆓</div><h3>Visiškai nemokama</h3><p>Žaisk iki pat pabaigos be jokių privalomų mokėjimų.</p></div>
   </div>
+  <div class="grid i18n-en" hidden>
+    <div class="card"><div class="ic">🗺️</div><h3>A big world</h3><p>A village, dungeons, fields and forests full of enemies, secrets and quests await exploring.</p></div>
+    <div class="card"><div class="ic">👥</div><h3>Solo or Co-op</h3><p>Invite a friend to your party and play together in the same online world.</p></div>
+    <div class="card"><div class="ic">📜</div><h3>40+ quests</h3><p>Elder and captain quests guide you from level one to the highest levels.</p></div>
+    <div class="card"><div class="ic">🐉</div><h3>Epic boss fights</h3><p>The Devil, the Nine-Headed Dragon and Praamžius — each with its own mechanics and rewards.</p></div>
+    <div class="card"><div class="ic">⚔️</div><h3>PvP arena & Blood Fields</h3><p>A friendly arena for any level, or real PvP combat in the Blood Fields from level 25.</p></div>
+    <div class="card"><div class="ic">🏆</div><h3>Path of legends</h3><p>From ★ Legend to 🐐 GOAT and ☀ GOD title — New Game+ unlocks an even harder challenge.</p></div>
+    <div class="card"><div class="ic">📲</div><h3>Play anywhere</h3><p>In your browser or on your phone as an installed app — freely transfer your character between devices.</p></div>
+    <div class="card"><div class="ic">🆓</div><h3>Completely free</h3><p>Play through to the very end with no mandatory payments.</p></div>
+  </div>
 </section>
 
 <section class="block" id="platformos">
-  <h2>Kaip žaisti</h2>
-  <div class="lede">Where to play</div>
-  <div class="platforms">
+  <h2 class="i18n-lt">Kaip žaisti</h2><h2 class="i18n-en" hidden>Where to play</h2>
+  <div class="platforms i18n-lt">
     <div class="plat">
       <div class="ic">🌐</div>
       <h3>Naršyklėje</h3>
@@ -188,27 +209,53 @@
       <a class="btn" href="https://mode122.itch.io/devils-stone-velnio-akmuo" target="_blank" rel="noopener">Atidaryti itch.io</a>
     </div>
   </div>
+  <div class="platforms i18n-en" hidden>
+    <div class="plat">
+      <div class="ic">🌐</div>
+      <h3>In your browser</h3>
+      <p>No install — just press "Play" on this page and jump straight in.</p>
+      <a class="btn" href="#stage">Play here</a>
+    </div>
+    <div class="plat">
+      <div class="ic">📱</div>
+      <h3>On your phone</h3>
+      <p>In the Chrome menu pick "Install app" or "Add to Home screen" — an icon will appear among your apps.</p>
+      <a class="btn" href="#stage">Play here</a>
+    </div>
+    <div class="plat">
+      <div class="ic">🎮</div>
+      <h3>itch.io</h3>
+      <p>The game is also available on itch.io, with a way to support the developer.</p>
+      <a class="btn" href="https://mode122.itch.io/devils-stone-velnio-akmuo" target="_blank" rel="noopener">Open on itch.io</a>
+    </div>
+  </div>
 </section>
 
 <section class="block" id="duk">
-  <h2>Dažnai užduodami klausimai</h2>
-  <div class="lede">FAQ</div>
-  <div class="body">
+  <h2 class="i18n-lt">Dažnai užduodami klausimai</h2><h2 class="i18n-en" hidden>Frequently asked questions</h2>
+  <div class="body i18n-lt">
     <p><b>Ar žaidimas tikrai nemokamas?</b><br>Taip, visas žaidimo turinys pasiekiamas nemokamai. Parama projektui yra visiškai savanoriška.</p>
     <p><b>Ar reikia registruotis?</b><br>Ne. Tiesiog susikuri veikėją ir žaidi — pažanga saugoma tavo naršyklėje.</p>
     <p><b>Ar galiu žaisti su draugu?</b><br>Taip — pakviesk draugą į grupę kaime ir keliaukite kartu tame pačiame internetiniame pasaulyje.</p>
     <p><b>Ar galiu žaisti telefone?</b><br>Taip, žaidimas veikia telefono naršyklėje ir gali būti įdiegtas kaip programėlė, su galimybe persikelti veikėją tarp įrenginių.</p>
     <p><b>Kiek žaidime turinio?</b><br>Kelias nuo pradinio kaimo iki aukščiausių lygių apima dešimtis užduočių, požemius, PvP areną ir epines kovas su bosais — ir nuolat pildomas naujais atnaujinimais.</p>
   </div>
+  <div class="body i18n-en" hidden>
+    <p><b>Is the game really free?</b><br>Yes, all game content is available for free. Supporting the project is entirely voluntary.</p>
+    <p><b>Do I need to register?</b><br>No. Just create a character and play — your progress is saved in your browser.</p>
+    <p><b>Can I play with a friend?</b><br>Yes — invite a friend to your party in the village and travel together in the same online world.</p>
+    <p><b>Can I play on my phone?</b><br>Yes, the game works in your phone's browser and can be installed as an app, with the option to transfer your character between devices.</p>
+    <p><b>How much content does the game have?</b><br>The path from the starting village to the highest levels includes dozens of quests, dungeons, a PvP arena and epic boss fights — and is constantly expanded with new updates.</p>
+  </div>
 </section>
 
 <div class="ad-slot" data-slot="mid">Reklama / Advertisement</div>
 
 <section class="block" id="paremti">
-  <h2>Paremk projektą</h2>
-  <div class="lede">Support the game</div>
+  <h2 class="i18n-lt">Paremk projektą</h2><h2 class="i18n-en" hidden>Support the project</h2>
   <div class="supportbox">
-    <p>Velnio Akmuo kuriamas ir prižiūrimas vieno žmogaus — kiekviena parama padeda skirti daugiau laiko naujam turiniui, zonoms ir užduotims. Žaidimas visada liks nemokamas, parama yra visiškai savanoriška.</p>
+    <p class="i18n-lt">Velnio Akmuo kuriamas ir prižiūrimas vieno žmogaus — kiekviena parama padeda skirti daugiau laiko naujam turiniui, zonoms ir užduotims. Žaidimas visada liks nemokamas, parama yra visiškai savanoriška.</p>
+    <p class="i18n-en" hidden>Devil's Stone is built and maintained by one person — every bit of support helps spend more time on new content, zones and quests. The game will always stay free; supporting it is entirely voluntary.</p>
     <div class="bankbox">
       <div class="bankrow"><span class="bankl">Gavėjas / Recipient</span><span class="bankv" id="bankName">Modestas Jurevičius</span></div>
       <div class="bankrow"><span class="bankl">IBAN</span><span class="bankv mono" id="bankIban">LT66 7300 0101 3235 6920</span><button class="copybtn" id="bankCopy" type="button">Kopijuoti / Copy</button></div>
@@ -218,7 +265,7 @@
 </section>
 
 <footer>
-  <div><a href="about.html">Apie / About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></div>
+  <div><a href="about.html" class="i18n-lt">Apie / About</a><a href="about.html" class="i18n-en" hidden>About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></div>
   <div class="fline">© Dziumbras · Devil's Stone / Velnio Akmuo</div>
 </footer>
 
@@ -230,6 +277,26 @@
     location.href='game.html';
   }
   document.getElementById('playBtn').addEventListener('click',startGameFrame);
+  // Kalbos nustatymas pagal lankytojo IP šalį (arba rankinis pasirinkimas, jei jau buvo pasirinkta).
+  var TITLE_LT="Devil's Stone / Velnio Akmuo — Nemokamas naršyklės RPG";
+  var TITLE_EN="Devil's Stone — a free browser RPG";
+  var DESC_LT="Velnio Akmuo (Devil's Stone) — nemokamas izometrinis RPG naršyklėje, įkvėptas lietuvių mitologijos. Žaisk vienas arba su draugais, keliauk nuo kaimo iki Anapilio.";
+  var DESC_EN="Devil's Stone (Velnio Akmuo) — a free isometric browser RPG inspired by Lithuanian mythology. Play solo or with friends, travel from a small village to the beyond.";
+  function applyLang(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('.i18n-lt').forEach(function(el){el.hidden=(l==='en');});
+    document.querySelectorAll('.i18n-en').forEach(function(el){el.hidden=(l!=='en');});
+    document.querySelectorAll('.langsw button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);});
+    try{
+      document.title=l==='en'?TITLE_EN:TITLE_LT;
+      var m=document.querySelector('meta[name="description"]');
+      if(m)m.setAttribute('content',l==='en'?DESC_EN:DESC_LT);
+    }catch(e){}
+  }
+  window.SiteI18n&&window.SiteI18n.init(applyLang);
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    b.addEventListener('click',function(){window.SiteI18n.setLang(b.dataset.lang,applyLang);});
+  });
   // Banko IBAN kopijavimo mygtukas paramos skiltyje.
   try{
     var copyBtn=document.getElementById('bankCopy');
